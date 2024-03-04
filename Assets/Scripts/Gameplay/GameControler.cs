@@ -9,6 +9,7 @@ public class GameControler : MonoBehaviour
     [SerializeField] private Point point;
     [SerializeField] private TextAsset level;
     [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private DrawLine drawLine;
 
     private void Start()
     {
@@ -23,9 +24,23 @@ public class GameControler : MonoBehaviour
         var levelData = new LevelData();
         levelData.colorLevel = ColorLevel(jObject);
         levelData.edges = Edges(levelData, jObject);
+        levelData.vertices = LoadVertices(levelData, jObject);
 
+        drawLine.SetSizeLine();
         gamePlayMediator.SetColor(levelData.colorLevel);
-        ParseData(LoadVertices(levelData, jObject), levelData.colorLevel);
+        SetLineMathPoint(levelData.edges, levelData.vertices);
+        ParseData(levelData.vertices, levelData.colorLevel);
+    }
+
+    private void SetLineMathPoint(List<Edges> edges, List<Vertices> vertices)
+    {
+        lineRenderer.positionCount = edges.Count + 1;
+        foreach (var e in edges)
+        {
+            lineRenderer.SetPosition(e.id, vertices.Find(v => v.id == e.start).position);
+            lineRenderer.SetPosition(e.id + 1, vertices.Find(v => v.id == e.end).position);
+        }
+        lineRenderer.Show();
     }
 
     private List<Edges> Edges(LevelData levelData, JObject jArray)
@@ -63,10 +78,15 @@ public class GameControler : MonoBehaviour
         foreach (var v in vertices)
         {
             var objPoint = Instantiate(point, transform);
-            objPoint.SetPoint(v, colorLevel);
+            objPoint.SetPoint(v, colorLevel, Draw);
         }
         
         transform.localScale = Vector3.one * 0.7f;
+    }
+
+    private void Draw(PointDraw pointDraw)
+    {
+        drawLine.Drawing();
     }
 }
 
