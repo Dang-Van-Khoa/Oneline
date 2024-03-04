@@ -12,6 +12,7 @@ public class GameControler : MonoBehaviour
     private void Start()
     {
         LoadData();
+        
     }
 
     private void LoadData()
