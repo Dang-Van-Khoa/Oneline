@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: e8ccc2082b7a84a458a6afe4b7eaff3f
+timeCreated: 1709553125
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  name:
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: ITC Friz Quadrata
+  fontNames:
+  - ITC Friz Quadrata
+  fallbackFontReferences: []
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  userData:
+  assetBundleName:
+  assetBundleVariant:
