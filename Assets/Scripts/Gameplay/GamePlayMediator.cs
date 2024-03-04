@@ -25,7 +25,7 @@ public class GamePlayMediator : MonoBehaviour
                 Camera.main.backgroundColor = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.navBar, out newCol))
             imgBarLevel.color = newCol;
-        if(ColorUtility.TryParseHtmlString(colorLevel.back, out newCol))
+        if(ColorUtility.TryParseHtmlString(colorLevel.lineDef, out newCol))
             imgBtnBack.color = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.btnCircle, out newCol))
             imgBtnReload.color = newCol;
@@ -35,6 +35,13 @@ public class GamePlayMediator : MonoBehaviour
             btnImgHome.color = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.barText, out newCol))
             txtLevelBar.color = newCol;
+        
+        imgBarLevel.ChangeAlpha(1);
+        imgBtnBack.ChangeAlpha(1);
+        imgBtnReload.ChangeAlpha(1);
+        imgBtnHint.ChangeAlpha(1);
+        btnImgHome.ChangeAlpha(1);
+        txtLevelBar.ChangeAlpha(1);
     }
 
     private void BackClick()

@@ -8,11 +8,11 @@ public class GameControler : MonoBehaviour
     [SerializeField] private GamePlayMediator gamePlayMediator;
     [SerializeField] private Point point;
     [SerializeField] private TextAsset level;
+    [SerializeField] private LineRenderer lineRenderer;
 
     private void Start()
     {
         LoadData();
-        
     }
 
     private void LoadData()
@@ -25,7 +25,7 @@ public class GameControler : MonoBehaviour
         levelData.edges = Edges(levelData, jObject);
 
         gamePlayMediator.SetColor(levelData.colorLevel);
-        ParseData(LoadVertices(levelData, jObject));
+        ParseData(LoadVertices(levelData, jObject), levelData.colorLevel);
     }
 
     private List<Edges> Edges(LevelData levelData, JObject jArray)
@@ -58,12 +58,12 @@ public class GameControler : MonoBehaviour
         return levelData.vertices;
     }
 
-    private void ParseData(List<Vertices> vertices)
+    private void ParseData(List<Vertices> vertices, ColorLevel colorLevel)
     {
         foreach (var v in vertices)
         {
             var objPoint = Instantiate(point, transform);
-            objPoint.SetPoint(v);
+            objPoint.SetPoint(v, colorLevel);
         }
         
         transform.localScale = Vector3.one * 0.7f;
@@ -96,7 +96,7 @@ public class ColorLevel
     public string barText;
     public string lineConnect;
     public string hintCircle;
-    public string lintAct;
+    public string lineAct;
     public string btnCircle;
     public string back;
     public string vertex;
@@ -107,17 +107,17 @@ public class ColorLevel
 
     public ColorLevel(JToken jToken)
     {
-        barText = jToken["nav_bar_text"].ToString();
-        lineConnect = jToken["line_tmp"].ToString();
-        hintCircle = jToken["hint_circle"].ToString();
-        lintAct = jToken["line_act"].ToString();
-        btnCircle = jToken["btn_circle"].ToString();
-        back = jToken["back"].ToString();
-        vertex = jToken["vertex"].ToString();
-        hintColor = jToken["hint_color"].ToString();
-        navBar = jToken["nav_bar"].ToString();
-        lineDef = jToken["line_def"].ToString();
-        hintText = jToken["hint_text"].ToString();
+        barText = "#" + "#" + jToken["nav_bar_text"];
+        lineConnect = "#" + jToken["line_tmp"];
+        hintCircle = "#" + jToken["hint_circle"];
+        lineAct = "#" + jToken["line_act"];
+        btnCircle = "#" + jToken["btn_circle"];
+        back = "#" + jToken["back"];
+        vertex = "#" + jToken["vertex"];
+        hintColor = "#" + jToken["hint_color"];
+        navBar = "#" + jToken["nav_bar"];
+        lineDef = "#" + jToken["line_def"];
+        hintText = "#" + jToken["hint_text"];
     }
 }
 
