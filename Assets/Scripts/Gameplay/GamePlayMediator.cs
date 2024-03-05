@@ -9,6 +9,7 @@ public class GamePlayMediator : MonoBehaviour
     [SerializeField] private Button btnBtnBack, btnBtnReload, btnBtnHint, btnHome;
     [SerializeField] private TextMeshProUGUI txtLevelBar;
     private const string GameBgColor = "FFFFFF";
+    private Action _back;
     
     private void Start()
     {
@@ -44,14 +45,19 @@ public class GamePlayMediator : MonoBehaviour
         txtLevelBar.ChangeAlpha(1);
     }
 
+    public void Feature(Action back)
+    {
+        _back = back;
+    }
+
     private void BackClick()
     {
-        
+        _back.Invoke();
     }
 
     private void ReloadClick()
     {
-        
+        Signals.Get<ReloadSignals>().Dispatch();
     }
 
     private void HintClick()

@@ -1,1 +1,113 @@
-{"edges":[{"end":"A","id":0,"start":"C"},{"end":"E","id":1,"start":"A"},{"end":"G","id":2,"start":"E"},{"end":"A","id":3,"start":"G"},{"end":"B","id":4,"start":"A"},{"end":"D","id":5,"start":"B"},{"end":"F","id":6,"start":"D"},{"end":"E","id":7,"start":"F"},{"end":"C","id":8,"start":"E"},{"end":"D","id":9,"start":"C"},{"end":"E","id":10,"start":"D"}],"color":{"nav_bar_text":"ffffff","line_tmp":"b3a5ef","hint_circle":"e6b928","line_act":"a846a0","btn_circle":"a6b1","back":"ffffff","vertex":"a846a0","hint_color":"ffffff","nav_bar":"a6b1","line_def":"cfd5d6","hint_text":"0"},"vertices":[{"x":30,"id":"A","y":240},{"x":30,"id":"B","y":480},{"x":240,"id":"C","y":390},{"x":240,"id":"D","y":630},{"x":510,"id":"E","y":240},{"x":510,"id":"F","y":510},{"x":300,"id":"G","y":90}],"graph":{"height":750,"width":540}}
+{
+  "edges": [
+    {
+      "end": "A",
+      "id": 0,
+      "start": "C"
+    },
+    {
+      "end": "E",
+      "id": 1,
+      "start": "A"
+    },
+    {
+      "end": "G",
+      "id": 2,
+      "start": "E"
+    },
+    {
+      "end": "A",
+      "id": 3,
+      "start": "G"
+    },
+    {
+      "end": "B",
+      "id": 4,
+      "start": "A"
+    },
+    {
+      "end": "D",
+      "id": 5,
+      "start": "B"
+    },
+    {
+      "end": "F",
+      "id": 6,
+      "start": "D"
+    },
+    {
+      "end": "E",
+      "id": 7,
+      "start": "F"
+    },
+    {
+      "end": "C",
+      "id": 8,
+      "start": "E"
+    },
+    {
+      "end": "D",
+      "id": 9,
+      "start": "C"
+    },
+    {
+      "end": "E",
+      "id": 10,
+      "start": "D"
+    }
+  ],
+  "color": {
+    "nav_bar_text": "ffffff",
+    "line_tmp": "b3a5ef",
+    "hint_circle": "e6b928",
+    "line_act": "a846a0",
+    "btn_circle": "a6b1",
+    "back": "ffffff",
+    "vertex": "a846a0",
+    "hint_color": "ffffff",
+    "nav_bar": "a6b1",
+    "line_def": "cfd5d6",
+    "hint_text": "0"
+  },
+  "vertices": [
+    {
+      "x": 30,
+      "id": "A",
+      "y": 240
+    },
+    {
+      "x": 30,
+      "id": "B",
+      "y": 480
+    },
+    {
+      "x": 240,
+      "id": "C",
+      "y": 390
+    },
+    {
+      "x": 240,
+      "id": "D",
+      "y": 630
+    },
+    {
+      "x": 510,
+      "id": "E",
+      "y": 240
+    },
+    {
+      "x": 510,
+      "id": "F",
+      "y": 510
+    },
+    {
+      "x": 300,
+      "id": "G",
+      "y": 90
+    }
+  ],
+  "graph": {
+    "height": 750,
+    "width": 540
+  }
+}

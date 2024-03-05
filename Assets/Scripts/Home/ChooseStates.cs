@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using EnhancedUI.EnhancedScroller;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
+{
+    [SerializeField] private EnhancedScroller scroll;
+    [SerializeField] private EnhancedScrollerCellView cellView;
+    [SerializeField] private ChooseLevel chooseLevel;
+    [SerializeField] private Button btnBack;
+
+    private List<StageData> _statesData = new List<StageData>();
+
+    private void Awake()
+    {
+        scroll.Delegate = this;
+    }
+
+    public void ShowStage(DirectoryInfo[] directoryInfos)
+    {
+        gameObject.Show();
+        foreach (var d in directoryInfos)
+        {
+            _statesData.Add(new StageData(int.Parse(d.Name.Replace("lp", ""))));
+        }
+
+        _statesData = _statesData.OrderBy(s => s.id).ToList();
+        scroll.ReloadData();
+    }
+    public int GetNumberOfCells(EnhancedScroller scroller)
+    {
+        return _statesData.Count;
+    }
+
+    public float GetCellViewSize(EnhancedScroller scroller, int dataIndex)
+    {
+        return 100f;
+    }
+
+    public EnhancedScrollerCellView GetCellView(EnhancedScroller scroller, int dataIndex, int cellIndex)
+    {
+        var cell = scroller.GetCellView(cellView);
+        cell.Cast<StatesCell>().ShowView(_statesData[dataIndex], ShowLevel);
+        return cell;
+    }
+
+    private void ShowLevel(int level)
+    {
+        var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{level}");
+        var dirInfo = info.GetDirectories();
+    }
+}
+
+public class StageData
+{
+    public int id;
+
+    public StageData(int id)
+    {
+        this.id = id;
+    }
+}

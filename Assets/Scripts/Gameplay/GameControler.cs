@@ -9,31 +9,50 @@ public class GameControler : MonoBehaviour
     [SerializeField] private WinLevel winLevel;
     [SerializeField] private GamePlayMediator gamePlayMediator;
     [SerializeField] private Point point;
-    [SerializeField] private TextAsset level;
+    private TextAsset _level;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private DrawLine drawLine;
     private readonly GameModel _gameModel = GameModel.Instance;
     private LevelData _levelData;
     private DrawLine _drawLine, _drawingLine;
+    private LineRenderer _lrDef;
     private static readonly int Color1 = Shader.PropertyToID("_Color");
 
-    private void Start()
+    private readonly ReloadSignals _reloadSignals = Signals.Get<ReloadSignals>();
+    private readonly LoadLevelHome _loadLevelHome = Signals.Get<LoadLevelHome>();
+    
+
+    private void OnEnable()
     {
-        LoadData();
+        _reloadSignals.AddListener(ReloadLevel);
+        _loadLevelHome.AddListener(LoadData);
     }
 
-    private void LoadData()
+    private void OnDisable()
     {
+        _reloadSignals.RemoveListener(ReloadLevel);
+        _loadLevelHome.RemoveListener(LoadData);
+    }
+
+    private void ReloadLevel()
+    {
+        Destroy(_drawingLine.gameObject);
+        Destroy(_drawLine.gameObject);
+        Destroy(_lrDef.gameObject);
+
+        this.WaitNewFrame(() => LoadData(_level));
+    }
+    public void LoadData(TextAsset level)
+    {
+        _level = level;
         transform.localScale = Vector3.one;
         var jObject = JObject.Parse(level.text);
-
-        _levelData = new LevelData();
-        _levelData.colorLevel = ColorLevel(jObject);
-        _levelData.edges = Edges(_levelData, jObject);
-        _levelData.vertices = LoadVertices(_levelData, jObject);
+        _levelData = new LevelData(jObject);
 
         SpawnDrawLine();
         gamePlayMediator.SetColor(_levelData.colorLevel);
+        gamePlayMediator.Feature(_drawLine.Back);
+        _drawLine.RemoveEdges(RemoveEdgeDrawn);
         SetLineMathPoint(_levelData.edges, _levelData.vertices);
         CreatePoint(_levelData.vertices, _levelData.colorLevel);
     }
@@ -42,54 +61,26 @@ public class GameControler : MonoBehaviour
     {
         _drawLine = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
         _drawLine.SetSizeLine(_levelData.colorLevel.lineAct);
+        _drawLine.SetWidth(0.18f);
         
         _drawingLine = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
         _drawingLine.SetSizeLine(_levelData.colorLevel.lineAct);
+        _drawingLine.SetWidth(0.18f);
     }
 
     private void SetLineMathPoint(List<Edges> edges, List<Vertices> vertices)
     {
-        var objLineConnect = Instantiate(lineRenderer, transform);
-        objLineConnect.positionCount = edges.Count + 1;
+        _lrDef = Instantiate(lineRenderer, transform);
+        _lrDef.positionCount = edges.Count + 1;
         if (ColorUtility.TryParseHtmlString(_levelData.colorLevel.lineDef, out var newColor))
         {
-            objLineConnect.sharedMaterial.SetColor(Color1, newColor);
+            _lrDef.sharedMaterial.SetColor(Color1, newColor);
         }
         foreach (var e in edges)
         {
-            objLineConnect.SetPosition(e.id, vertices.Find(v => v.id == e.start).position);
-            objLineConnect.SetPosition(e.id + 1, vertices.Find(v => v.id == e.end).position);
+            _lrDef.SetPosition(e.id, vertices.Find(v => v.id == e.start).position);
+            _lrDef.SetPosition(e.id + 1, vertices.Find(v => v.id == e.end).position);
         }
-    }
-
-    private List<Edges> Edges(LevelData levelData, JObject jArray)
-    {
-        var array = jArray["edges"];
-        foreach (var j in array)
-        {
-            var edges = new Edges(j);
-            levelData.edges.Add(edges);
-        }
-        return levelData.edges;
-    }
-
-    private ColorLevel ColorLevel(JObject jObject)
-    {
-        var j = jObject["color"];
-        return new ColorLevel(j);
-    }
-
-    private List<Vertices> LoadVertices(LevelData levelData, JObject jArray)
-    {
-        var ver = jArray["vertices"];
-        foreach (var v in ver)
-        {
-            var vertices = new Vertices(v["id"]!.ToString(),
-                new Vector2((float.Parse(v["x"]!.ToString()) / 100f) - 2.7f, (float.Parse(v["y"]!.ToString()) / 100f) - 2.7f));
-            levelData.vertices.Add(vertices);
-        }
-
-        return levelData.vertices;
     }
 
     private void CreatePoint(List<Vertices> vertices, ColorLevel colorLevel)
@@ -111,6 +102,7 @@ public class GameControler : MonoBehaviour
             case StateMouse.Down:
                 _drawingLine.SetSize(2);
                 _drawingLine.SetPosition(0, pointDraw.PosPoint());
+                _drawLine.SavePointCross(pointDraw.id);
                 break;
             case StateMouse.Drag:
                 _drawingLine.SetPosition(_drawingLine.lineSize - 1, pointDraw.PosHand());
@@ -129,9 +121,9 @@ public class GameControler : MonoBehaviour
                     if(_drawLine.lineSize == 2)
                         _drawLine.SetPosition(_drawLine.lineSize - 2, pointDraw.PosPoint());
                     var pointConnect = _gameModel.pointDraws.Find(p => p.id == pointDraw.idConnect);
-                    _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
-                    pointConnect.pointContinueDraw = true;
+                    _gameModel.pointDraws.ForEach(po => { po.pointContinueDraw = po.id == pointDraw.idConnect; });
                     _drawLine.SetPosition(_drawLine.lineSize - 1, pointConnect.PosPoint());
+                    _drawLine.SavePointCross(pointDraw.idConnect);
                     _drawingLine.SetPosition(0, pointConnect.PosPoint());
                     
                     CheckWinLevel();
@@ -159,68 +151,13 @@ public class GameControler : MonoBehaviour
         }
         return false;
     }
-}
 
-public class LevelData
-{
-    public List<Vertices> vertices = new List<Vertices>();
-    public List<Edges> edges = new List<Edges>();
-    public ColorLevel colorLevel;
-}
-
-public class Edges
-{
-    public bool isConnect;
-    public string end;
-    public int id;
-    public string start;
-
-    public Edges(JToken j)
+    private void RemoveEdgeDrawn(string edges)
     {
-        end = j["end"]!.ToString();
-        id = int.Parse(j["id"]!.ToString());
-        start = j["start"]!.ToString();
-    }
-}
-
-public class ColorLevel
-{
-    public string barText;
-    public string lineConnect;
-    public string hintCircle;
-    public string lineAct;
-    public string btnCircle;
-    public string back;
-    public string vertex;
-    public string hintColor;
-    public string navBar;
-    public string lineDef;
-    public string hintText;
-
-    public ColorLevel(JToken jToken)
-    {
-        barText = "#" + "#" + jToken["nav_bar_text"];
-        lineConnect = "#" + jToken["line_tmp"];
-        hintCircle = "#" + jToken["hint_circle"];
-        lineAct = "#" + jToken["line_act"];
-        btnCircle = "#" + jToken["btn_circle"];
-        back = "#" + jToken["back"];
-        vertex = "#" + jToken["vertex"];
-        hintColor = "#" + jToken["hint_color"];
-        navBar = "#" + jToken["nav_bar"];
-        lineDef = "#" + jToken["line_def"];
-        hintText = "#" + jToken["hint_text"];
-    }
-}
-
-public class Vertices
-{
-    public string id;
-    public Vector2 position;
-
-    public Vertices(string id, Vector2 position)
-    {
-        this.id = id;
-        this.position = position;
+        foreach (var e in _levelData.edges.Where(e => edges.Contains(e.start) && edges.Contains(e.end)))
+        {
+            Debug.Log($"remove edges {edges}");
+            e.isConnect = false;
+        }
     }
 }

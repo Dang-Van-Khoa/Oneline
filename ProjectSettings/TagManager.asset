@@ -43,9 +43,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: UI
-    uniqueID: 774172575
-    locked: 0
   - name: Point
     uniqueID: 2950947009
+    locked: 0
+  - name: UI
+    uniqueID: 774172575
     locked: 0
