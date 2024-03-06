@@ -20,6 +20,11 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
         scroll.Delegate = this;
     }
 
+    private void Start()
+    {
+        btnBack.onClick.AddListener(() => gameObject.Hide());
+    }
+
     public void ShowStage(DirectoryInfo[] directoryInfos)
     {
         gameObject.Show();
@@ -48,10 +53,12 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
         return cell;
     }
 
-    private void ShowLevel(int level)
+    private void ShowLevel(int stage)
     {
-        var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{level}");
-        var dirInfo = info.GetDirectories();
+        gameObject.Hide();
+        var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{stage}");
+        var dirInfo = info.GetFiles();
+        chooseLevel.ShowLevel(dirInfo, stage);
     }
 }
 
