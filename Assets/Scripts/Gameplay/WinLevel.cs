@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,7 @@ public class WinLevel : MonoBehaviour
     [SerializeField] private Button btnContinue, btnBackHome;
     private ScreenManager _screenManager;
     private readonly GameModel _gameModel = GameModel.Instance;
+    private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
 
     private void Start()
     {
@@ -18,9 +20,11 @@ public class WinLevel : MonoBehaviour
     private void Continue()
     {
         gameObject.Hide();
-        var lvl = Resources.Load<TextAsset>($"lvls/lp{_gameModel.stagePlay}/lvl{_gameModel.levelPlay}");
-        Debug.Log($"lvls/lp{_gameModel.stagePlay}/lvl{_gameModel.levelPlay}");
-        Signals.Get<LoadLevel>().Dispatch(lvl);
+
+        var levelInStage = StageLevels.Find(s => s.levelStage == _gameModel.stagePlay).levelData;
+        var levelData = levelInStage.Find(l => l.level == _gameModel.levelPlay);
+        levelData.edges.ForEach(e => e.isConnect = false);
+        Signals.Get<LoadLevel>().Dispatch(levelData);
     }
     private void BackHome()
     {

@@ -12,8 +12,9 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellView;
     [SerializeField] private ChooseStates chooseStates;
     [SerializeField] private Button btnBack;
-    private List<Level> _levels;
     private List<DoubleLevel> _doubleLevels;
+    private List<LevelData> LevelData => GlobalData.Ins.stageLevelData.stageLevels.Find(s => s.levelStage == _stage).levelData;
+    private int _stage;
     private ScreenManager _screenManager;
 
     private void Awake()
@@ -27,25 +28,17 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
         btnBack.onClick.AddListener(BackClick);
     }
 
-    public void ShowLevel(FileInfo[] fileInfos, int stage)
+    public void ShowLevel(int stage)
     {
         gameObject.Show();
-        _levels = new List<Level>();
+        _stage = stage;
         _doubleLevels = new List<DoubleLevel>();
-        foreach (var f in fileInfos)
-        {
-            if(f.Extension == ".meta") continue;
-            var lvl = Resources.Load<TextAsset>($"lvls/lp{stage}/{f.Name.Replace(".json", "")}");
-            var lv = new Level(int.Parse(f.Name.Replace("lvl", "").Replace(".json", "")), lvl);
-            _levels.Add(lv);
-            _levels = _levels.OrderBy(l => l.level).ToList();
-        }
-        GameModel.Instance.levelInState = _levels.Count;
+        GameModel.Instance.levelInState = LevelData.Count;
 
-        foreach (var l in _levels)
+        foreach (var l in LevelData)
         {
             if (l.level % 2 != 0) continue;
-            var dLv = new DoubleLevel(l.level, l.txtLevel, _levels[l.level + 1].level, _levels[l.level + 1].txtLevel);
+            var dLv = new DoubleLevel( l, LevelData[l.level + 1]);
             _doubleLevels.Add(dLv);
         }
         scroll.ReloadData();
@@ -73,10 +66,11 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
         return cell;
     }
 
-    private void LoadLevel(TextAsset txtLevel)
+    private void LoadLevel(LevelData levelData)
     {
         gameObject.Hide();
-        Signals.Get<LoadLevel>().Dispatch(txtLevel);
+        levelData.edges.ForEach(e => e.isConnect = false);
+        Signals.Get<LoadLevel>().Dispatch(levelData);
         _screenManager.LoadScreen(ScreenManager.GamePlay);
     }
 }
@@ -95,14 +89,11 @@ public class Level
 
 public class DoubleLevel
 {
-    public int levelChan, levelLe;
-    public TextAsset txtLevelChan, txtLevelLe;
+    public LevelData dataLevelChan, dataLevelLe;
 
-    public DoubleLevel(int levelChan = 0, TextAsset txtLevelChan = null, int levelLe = 0, TextAsset txtLevelLe = null)
+    public DoubleLevel(LevelData dataLevelChan = null, LevelData dataLevelLe = null)
     {
-        this.levelChan = levelChan;
-        this.levelLe = levelLe;
-        this.txtLevelChan = txtLevelChan;
-        this.txtLevelLe = txtLevelLe;
+        this.dataLevelChan = dataLevelChan;
+        this.dataLevelLe = dataLevelLe;
     }
 }

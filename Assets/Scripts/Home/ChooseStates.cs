@@ -13,6 +13,7 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
     [SerializeField] private ChooseLevel chooseLevel;
     [SerializeField] private Button btnBack;
 
+    private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
     private List<StageData> _statesData = new List<StageData>();
 
     private void Awake()
@@ -30,16 +31,17 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
         gameObject.Hide();
     }
 
-    public void ShowStage(DirectoryInfo[] directoryInfos)
+    public void ShowStage()
     {
         gameObject.Show();
-        GameModel.Instance.maxStage = directoryInfos.Length;
-        foreach (var d in directoryInfos)
+        _statesData = new List<StageData>();
+        foreach (var s in StageLevels)
         {
-            _statesData.Add(new StageData(int.Parse(d.Name.Replace("lp", ""))));
+            var totalComplete = s.levelData.Count(l => l.isComplete);
+            _statesData.Add(new StageData(s.levelStage, s.levelData.Count, totalComplete, s.name, s.isUnLock));
         }
-
-        _statesData = _statesData.OrderBy(s => s.id).ToList();
+        GameModel.Instance.maxStage = _statesData.Count;
+        
         scroll.ReloadData();
     }
     public int GetNumberOfCells(EnhancedScroller scroller)
@@ -62,19 +64,25 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
     private void ShowLevel(int stage)
     {
         gameObject.Hide();
-        var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{stage}");
-        var dirInfo = info.GetFiles();
         GameModel.Instance.stagePlay = stage;
-        chooseLevel.ShowLevel(dirInfo, stage);
+        chooseLevel.ShowLevel(stage);
     }
 }
 
 public class StageData
 {
-    public int id;
+    public int levelStage;
+    public int levelInStage;
+    public int totalLevelComplete;
+    public string name;
+    public bool isUnLock;
 
-    public StageData(int id)
+    public StageData(int levelStage, int levelInStage, int totalLevelComplete, string name, bool isUnLock)
     {
-        this.id = id;
+        this.levelStage = levelStage;
+        this.levelInStage = levelInStage;
+        this.totalLevelComplete = totalLevelComplete;
+        this.name = name;
+        this.isUnLock = isUnLock;
     }
 }

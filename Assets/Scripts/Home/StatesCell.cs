@@ -9,9 +9,12 @@ public class StatesCell : EnhancedScrollerCellView
 {
     [SerializeField] private TextMeshProUGUI txtStates;
     [SerializeField] private Button btnStates;
+    [SerializeField] private Image imgLock;
+    [SerializeField] private TextMeshProUGUI txtProgressStage;
 
     private StageData _stage;
     private Action<int> _stageInk;
+    private bool _isUnLock;
 
     private void Start()
     {
@@ -22,11 +25,15 @@ public class StatesCell : EnhancedScrollerCellView
     {
         _stage = stageData;
         _stageInk = stageInk;
-        txtStates.SetText(stageData.id.ToString());
+        _isUnLock = stageData.levelStage == 0 || stageData.isUnLock;
+        txtStates.SetText($"Stage {stageData.levelStage}");
+        txtProgressStage.SetText($"{stageData.totalLevelComplete/stageData.levelInStage}");
+        imgLock.gameObject.SetActive(!_isUnLock);
     }
 
     private void StatesClick()
     {
-        _stageInk.Invoke(_stage.id);
+        if(!_isUnLock) return;
+        _stageInk.Invoke(_stage.levelStage);
     }
 }

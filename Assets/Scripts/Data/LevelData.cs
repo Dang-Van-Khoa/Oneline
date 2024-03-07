@@ -1,12 +1,18 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
+[Serializable]
 public class LevelData
 {
     public List<Vertices> vertices;
     public List<Edges> edges;
     public ColorLevel colorLevel;
+    public int level;
+    public string name;
+    [NonSerialized]
+    public bool isUnLock, isComplete, isChallenge, isWatchAds;
 
     public LevelData(JObject jObject)
     {
@@ -15,7 +21,7 @@ public class LevelData
         LoadVertices(jObject);
     }
     
-    private List<Edges> Edges(JObject jObject)
+    private void Edges(JObject jObject)
     {
         edges = new List<Edges>();
         var array = jObject["edges"];
@@ -24,17 +30,15 @@ public class LevelData
             var item = new Edges(j);
             edges.Add(item);
         }
-        return edges;
     }
 
-    private ColorLevel ColorLevel(JObject jObject)
+    private void ColorLevel(JObject jObject)
     {
         var j = jObject["color"];
         colorLevel = new ColorLevel(j);
-        return colorLevel;
     }
 
-    private List<Vertices> LoadVertices(JObject jArray)
+    private void LoadVertices(JObject jArray)
     {
         vertices = new List<Vertices>();
         var ver = jArray["vertices"];
@@ -44,13 +48,12 @@ public class LevelData
                 new Vector2((float.Parse(v["x"]!.ToString()) / 100f) - 2.7f, (float.Parse(v["y"]!.ToString()) / 100f) - 2.7f));
             vertices.Add(verts);
         }
-
-        return vertices;
     }
 }
-
+[Serializable]
 public class Edges
 {
+    [NonSerialized]
     public bool isConnect;
     public string end;
     public int id;
@@ -63,7 +66,7 @@ public class Edges
         start = j["start"]!.ToString();
     }
 }
-
+[Serializable]
 public class ColorLevel
 {
     public string barText;
@@ -80,7 +83,7 @@ public class ColorLevel
 
     public ColorLevel(JToken jToken)
     {
-        barText = "#" + "#" + jToken["nav_bar_text"];
+        barText = "#" + jToken["nav_bar_text"];
         lineConnect = "#" + jToken["line_tmp"];
         hintCircle = "#" + jToken["hint_circle"];
         lineAct = "#" + jToken["line_act"];
@@ -93,7 +96,7 @@ public class ColorLevel
         hintText = "#" + jToken["hint_text"];
     }
 }
-
+[Serializable]
 public class Vertices
 {
     public string id;

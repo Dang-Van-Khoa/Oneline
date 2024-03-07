@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -12,6 +13,7 @@ public class Home : MonoBehaviour
     private const string HomeBgColor = "#78B6EC";
     private ScreenManager _screenManager;
     [SerializeField] private Camera _camera;
+    private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
 
     private void Start()
     {
@@ -25,20 +27,23 @@ public class Home : MonoBehaviour
     {
         this.WaitNewFrame(() =>
         {
-            LoadCurrentLevel(_gameModel.levelPlay, _gameModel.stagePlay);
+            LoadCurrentLevel();
             _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
             this.WaitNewFrame(BgColorHome);
         });
     }
 
-    private void LoadCurrentLevel(int level, int stages)
+    private void LoadCurrentLevel()
     {
-        var lvl = Resources.Load<TextAsset>($"lvls/lp{stages}/lvl{level}");
-        var infoFile = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{stages}");
-        _gameModel.levelInState = infoFile.GetFiles().Count(i => i.Name.Contains(".json"));
-        var infoStage = new DirectoryInfo($"{Application.dataPath}/Resources/lvls");
-        _gameModel.maxStage = infoStage.GetDirectories().Length;
-        Signals.Get<LoadLevel>().Dispatch(lvl);
+        var levelStageMax = StageLevels.Where(s => s.levelStage == 0 || s.isUnLock).Max(s => s.levelStage);
+        var levelInStage = StageLevels.Find(s => s.levelStage == levelStageMax).levelData;
+        var levelMax = levelInStage.Where(l => l.level == 0 || l.isUnLock).Max(l => l.level);
+        var levelData = levelInStage.Find(l => l.level == levelMax);
+        levelData.edges.ForEach(e => e.isConnect = false);
+        _gameModel.levelInState = levelInStage.Count;
+        
+        _gameModel.maxStage = StageLevels.Count;
+        Signals.Get<LoadLevelHome>().Dispatch(levelData);
     }
 
     [ContextMenu("loadcolor")]
@@ -56,16 +61,14 @@ public class Home : MonoBehaviour
 
     private void PlayGame()
     {
-        LoadCurrentLevel(_gameModel.levelPlay, _gameModel.stagePlay);
+        LoadCurrentLevel();
         gameObject.Hide();
         _screenManager.LoadScreen(ScreenManager.GamePlay);
         
     }
     private void LoadStates()
     {
-        var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls");
-        var dirInfo = info.GetDirectories();
-        chooseStates.ShowStage(dirInfo);
+        chooseStates.ShowStage();
     }
 
     private void Quit()

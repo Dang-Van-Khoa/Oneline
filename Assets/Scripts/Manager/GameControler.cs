@@ -9,7 +9,6 @@ public class GameControler : MonoBehaviour
     [SerializeField] private WinLevel winLevel;
     [SerializeField] private GamePlayMediator gamePlayMediator;
     [SerializeField] private Point point;
-    private TextAsset _level;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private DrawLine drawLine;
     private readonly GameModel _gameModel = GameModel.Instance;
@@ -20,17 +19,20 @@ public class GameControler : MonoBehaviour
 
     private readonly ReloadSignals _reloadSignals = Signals.Get<ReloadSignals>();
     private readonly LoadLevel _loadLevel = Signals.Get<LoadLevel>();
+    private readonly LoadLevelHome _loadLevelHome = Signals.Get<LoadLevelHome>();
     
 
     private void OnEnable()
     {
         _reloadSignals.AddListener(ReloadLevel);
+        _loadLevelHome.AddListener(LevelHome);
         _loadLevel.AddListener(LoadData);
     }
 
     private void OnDisable()
     {
         _reloadSignals.RemoveListener(ReloadLevel);
+        _loadLevelHome.RemoveListener(LevelHome);
         _loadLevel.RemoveListener(LoadData);
     }
 
@@ -38,19 +40,30 @@ public class GameControler : MonoBehaviour
     {
         DestroyLineDraw();
 
-        this.WaitNewFrame(() => LoadData(_level));
+        this.WaitNewFrame(() => LoadData(_levelData));
     }
-    private void LoadData(TextAsset level)
+    private void LoadData(LevelData level)
     {
         DestroyLineDraw();
-        _level = level;
-        transform.localScale = Vector3.one;
-        var jObject = JObject.Parse(level.text);
-        _levelData = new LevelData(jObject);
-
-        SpawnDrawLine();
+        _levelData = level;
         gamePlayMediator.SetColor(_levelData.colorLevel);
         gamePlayMediator.Feature(_drawLine.Back);
+        
+        SpawnLineAndPoint();
+    }
+
+    private void LevelHome(LevelData level)
+    {
+        DestroyLineDraw();
+        _levelData = level;
+
+        SpawnLineAndPoint();
+    }
+
+    private void SpawnLineAndPoint()
+    {
+        transform.localScale = Vector3.one;
+        SpawnDrawLine();
         _drawLine.RemoveEdges(RemoveEdgeDrawn);
         SetLineMathPoint(_levelData.edges, _levelData.vertices);
         CreatePoint(_levelData.vertices, _levelData.colorLevel);
@@ -63,10 +76,12 @@ public class GameControler : MonoBehaviour
             _gameModel.pointDraws.ForEach(p => p.DesTroy());
             _gameModel.pointDraws.Clear();
         }
-        if(_drawLine == null || _drawingLine == null || _lrDef == null) return;
-        Destroy(_drawingLine.gameObject);
-        Destroy(_drawLine.gameObject);
-        Destroy(_lrDef.gameObject);
+        if(_drawingLine != null)
+            Destroy(_drawingLine.gameObject);
+        if(_drawLine != null)
+            Destroy(_drawLine.gameObject);
+        if(_lrDef != null)
+            Destroy(_lrDef.gameObject);
     }
 
     private void SpawnDrawLine()
@@ -162,8 +177,10 @@ public class GameControler : MonoBehaviour
         foreach (var e in _levelData.edges.Where(e => !e.isConnect && edges.Contains(e.start) && edges.Contains(e.end)))
         {
             e.isConnect = true;
+            Debug.Log("CheckEdgeToDraw true");
             return true;
         }
+        Debug.Log("CheckEdgeToDraw falese");
         return false;
     }
 

@@ -1,13 +1,14 @@
 ﻿using System;
 using EnhancedUI.EnhancedScroller;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelCell : EnhancedScrollerCellView
 {
     [SerializeField] private LevelItem itemLeft, itemRight;
-    public void ShowDoubleLevel(DoubleLevel doubleLevel, Action<TextAsset> loadLevel)
+    public void ShowDoubleLevel(DoubleLevel doubleLevel, Action<LevelData> loadLevel)
     {
-        itemLeft.ShowLevel(new Level(doubleLevel.levelChan, doubleLevel.txtLevelChan), loadLevel);
-        itemRight.ShowLevel(new Level(doubleLevel.levelLe, doubleLevel.txtLevelLe), loadLevel);
+        itemLeft.ShowLevel(doubleLevel.dataLevelChan, loadLevel);
+        itemRight.ShowLevel(doubleLevel.dataLevelLe, loadLevel);
     }
 }
