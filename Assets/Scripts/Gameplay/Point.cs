@@ -10,29 +10,12 @@ public class Point : MonoBehaviour, PointDraw
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private SpriteRenderer spriteRenderer;
     private readonly GameModel _gameModel = GameModel.Instance;
-    private readonly ReloadSignals _reloadSignals = Signals.Get<ReloadSignals>();
 
     private Action<PointDraw> _pointDraw;
     private StateMouse _stateMouse;
     private bool _isDrawing;
-
-    private void OnEnable()
-    {
-        _reloadSignals.AddListener(ReloadLevel);
-    }
-
-    private void OnDisable()
-    {
-        _reloadSignals.RemoveListener(ReloadLevel);
-    }
-
-    private void ReloadLevel()
-    {
-        Destroy(gameObject);
-    }
     private void OnMouseDown()
     {
-        Debug.Log(pointContinueDraw);
         if(!pointContinueDraw)
         {
             _isDrawing = false;
@@ -109,6 +92,10 @@ public class Point : MonoBehaviour, PointDraw
     public string idConnect { get; set; }
     public bool isConnect { get; set; }
     public bool pointContinueDraw { get; set; }
+    public void DesTroy()
+    {
+        Destroy(gameObject);
+    }
 }
 
 public enum StateMouse

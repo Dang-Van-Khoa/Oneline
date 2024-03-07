@@ -19,31 +19,30 @@ public class GameControler : MonoBehaviour
     private static readonly int Color1 = Shader.PropertyToID("_Color");
 
     private readonly ReloadSignals _reloadSignals = Signals.Get<ReloadSignals>();
-    private readonly LoadLevelHome _loadLevelHome = Signals.Get<LoadLevelHome>();
+    private readonly LoadLevel _loadLevel = Signals.Get<LoadLevel>();
     
 
     private void OnEnable()
     {
         _reloadSignals.AddListener(ReloadLevel);
-        _loadLevelHome.AddListener(LoadData);
+        _loadLevel.AddListener(LoadData);
     }
 
     private void OnDisable()
     {
         _reloadSignals.RemoveListener(ReloadLevel);
-        _loadLevelHome.RemoveListener(LoadData);
+        _loadLevel.RemoveListener(LoadData);
     }
 
     private void ReloadLevel()
     {
-        Destroy(_drawingLine.gameObject);
-        Destroy(_drawLine.gameObject);
-        Destroy(_lrDef.gameObject);
+        DestroyLineDraw();
 
         this.WaitNewFrame(() => LoadData(_level));
     }
-    public void LoadData(TextAsset level)
+    private void LoadData(TextAsset level)
     {
+        DestroyLineDraw();
         _level = level;
         transform.localScale = Vector3.one;
         var jObject = JObject.Parse(level.text);
@@ -55,6 +54,19 @@ public class GameControler : MonoBehaviour
         _drawLine.RemoveEdges(RemoveEdgeDrawn);
         SetLineMathPoint(_levelData.edges, _levelData.vertices);
         CreatePoint(_levelData.vertices, _levelData.colorLevel);
+    }
+
+    private void DestroyLineDraw()
+    {
+        if(_gameModel.pointDraws is { Count: > 0 })
+        {
+            _gameModel.pointDraws.ForEach(p => p.DesTroy());
+            _gameModel.pointDraws.Clear();
+        }
+        if(_drawLine == null || _drawingLine == null || _lrDef == null) return;
+        Destroy(_drawingLine.gameObject);
+        Destroy(_drawLine.gameObject);
+        Destroy(_lrDef.gameObject);
     }
 
     private void SpawnDrawLine()
@@ -138,7 +150,10 @@ public class GameControler : MonoBehaviour
     private void CheckWinLevel()
     {
         if(_levelData.edges.Count(e => !e.isConnect) == 0)
+        {
+            _gameModel.SetLevelAndState();
             winLevel.Show();
+        }
     }
 
     private bool CheckEdgeToDraw(PointDraw pointDraw)

@@ -31,7 +31,6 @@ public class DrawLine : MonoBehaviour
 
     public void SavePointCross(string point)
     {
-        Debug.Log(point);
         _points.Add(point);
     }
 

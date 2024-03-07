@@ -22,12 +22,18 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
 
     private void Start()
     {
-        btnBack.onClick.AddListener(() => gameObject.Hide());
+        btnBack.onClick.AddListener(BackClick);
+    }
+
+    private void BackClick()
+    {
+        gameObject.Hide();
     }
 
     public void ShowStage(DirectoryInfo[] directoryInfos)
     {
         gameObject.Show();
+        GameModel.Instance.maxStage = directoryInfos.Length;
         foreach (var d in directoryInfos)
         {
             _statesData.Add(new StageData(int.Parse(d.Name.Replace("lp", ""))));
@@ -58,6 +64,7 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
         gameObject.Hide();
         var info = new DirectoryInfo($"{Application.dataPath}/Resources/lvls/lp{stage}");
         var dirInfo = info.GetFiles();
+        GameModel.Instance.stagePlay = stage;
         chooseLevel.ShowLevel(dirInfo, stage);
     }
 }

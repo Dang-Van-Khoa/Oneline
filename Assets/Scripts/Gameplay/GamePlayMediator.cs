@@ -8,11 +8,14 @@ public class GamePlayMediator : MonoBehaviour
     [SerializeField] private Image imgBarLevel, imgBtnBack, imgBtnReload, imgBtnHint, btnImgHome;
     [SerializeField] private Button btnBtnBack, btnBtnReload, btnBtnHint, btnHome;
     [SerializeField] private TextMeshProUGUI txtLevelBar;
-    private const string GameBgColor = "FFFFFF";
+    private const string GameBgColor = "#FFFFFF";
     private Action _back;
-    
+    private ScreenManager _screenManager;
+    [SerializeField] private Camera _camera;
+
     private void Start()
     {
+        _screenManager = ScreenManager.Instance;
         btnBtnBack.onClick.AddListener(BackClick);
         btnBtnReload.onClick.AddListener(ReloadClick);
         btnBtnHint.onClick.AddListener(HintClick);
@@ -22,8 +25,8 @@ public class GamePlayMediator : MonoBehaviour
     public void SetColor(ColorLevel colorLevel)
     {
         if(ColorUtility.TryParseHtmlString(GameBgColor, out var newCol))
-            if (Camera.main != null)
-                Camera.main.backgroundColor = newCol;
+            if (_camera != null)
+                _camera.backgroundColor = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.navBar, out newCol))
             imgBarLevel.color = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.lineDef, out newCol))
@@ -67,6 +70,7 @@ public class GamePlayMediator : MonoBehaviour
 
     private void HomeClick()
     {
-        
+        _screenManager.LoadScreen(ScreenManager.Home);
+        Signals.Get<ReloadSignals>().Dispatch();
     }
 }

@@ -8,4 +8,5 @@ public interface PointDraw
     public string id { get; set; }
     public string idConnect { get; set; }
     public bool pointContinueDraw { get; set; }
+    public void DesTroy();
 }
