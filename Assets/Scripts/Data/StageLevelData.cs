@@ -41,6 +41,8 @@ public class StageLevelData : ScriptableObject
                 levelData.name = f.Name.Replace(".json", "");
                 stage.levelData.Add(levelData);
             }
+
+            stage.levelData = stage.levelData.OrderBy(l => l.level).ToList();
         }
     }
 }
@@ -50,7 +52,7 @@ public class StageLevel
 {
     public int levelStage;
     public string name;
-    [NonSerialized]
+    //[NonSerialized]
     public bool isUnLock;
 
     public List<LevelData> levelData = new List<LevelData>();

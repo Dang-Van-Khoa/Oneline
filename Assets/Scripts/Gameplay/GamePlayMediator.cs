@@ -5,11 +5,13 @@ using UnityEngine.UI;
 
 public class GamePlayMediator : MonoBehaviour
 {
+    [SerializeField] private HintHand hintHand;
     [SerializeField] private Image imgBarLevel, imgBtnBack, imgBtnReload, imgBtnHint, btnImgHome;
     [SerializeField] private Button btnBtnBack, btnBtnReload, btnBtnHint, btnHome;
     [SerializeField] private TextMeshProUGUI txtLevelBar;
     private const string GameBgColor = "#FFFFFF";
     private Action _back;
+    private LevelData _levelData;
     private ScreenManager _screenManager;
     [SerializeField] private Camera _camera;
 
@@ -48,9 +50,10 @@ public class GamePlayMediator : MonoBehaviour
         txtLevelBar.ChangeAlpha(1);
     }
 
-    public void Feature(Action back)
+    public void Feature(Action back, LevelData levelData)
     {
         _back = back;
+        _levelData = levelData;
     }
 
     private void BackClick()
@@ -65,12 +68,12 @@ public class GamePlayMediator : MonoBehaviour
 
     private void HintClick()
     {
-        
+        hintHand.ShowHint(_levelData);
     }
 
     private void HomeClick()
     {
         _screenManager.LoadScreen(ScreenManager.Home);
-        Signals.Get<ReloadSignals>().Dispatch();
+        Signals.Get<LoadLevelHome>().Dispatch(_levelData);
     }
 }

@@ -1,13 +1,17 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LevelItem : MonoBehaviour
 {
+    [SerializeField] private PointLevelCell point;
     [SerializeField] private TextMeshProUGUI txtLevel;
     [SerializeField] private Button btnLevel;
     [SerializeField] private Image imgComplete, imgStar, imgLock, imgPlay;
+    [SerializeField] private LineRenderer lineRenderer;
+    private List<PointLevelCell> _pointLevelCells; 
 
     private Action<LevelData> _loadLevel;
     private LevelData _level;
@@ -22,12 +26,43 @@ public class LevelItem : MonoBehaviour
     {
         _level = level;
         _loadLevel = loadLevel;
-        txtLevel.SetText($"Level {level.level}");
+        txtLevel.SetText($"Level {level.level + 1}");
         imgComplete.gameObject.SetActive(level.isComplete);
         imgStar.gameObject.SetActive(level.isComplete);
         _isUnLock = level.level == 0 || level.isUnLock;
         imgLock.gameObject.SetActive(!_isUnLock);
         imgPlay.gameObject.SetActive(!level.isComplete && _isUnLock);
+
+        LoadLevelImage(level.isComplete);
+    }
+
+    private void LoadLevelImage(bool isComplete)
+    {
+        SetLine(isComplete);
+        if (_pointLevelCells is { Count: > 0 })
+        {
+            _pointLevelCells.ForEach(p => Destroy(p.gameObject));
+        }
+        _pointLevelCells = new List<PointLevelCell>();
+        foreach (var v in _level.vertices)
+        {
+            var objPoint = Instantiate(point, transform);
+            objPoint.GetComponent<RectTransform>().anchoredPosition = v.position * 20;
+            objPoint.gameObject.SetActive(isComplete);
+            objPoint.ShowPoint(v.id, _level.colorLevel.vertex);
+            _pointLevelCells.Add(objPoint);
+        }
+    }
+
+    private void SetLine(bool isComplete)
+    {
+        lineRenderer.positionCount = _level.edges.Count + 1;
+        foreach (var e in _level.edges)
+        {
+            lineRenderer.SetPosition(e.id, _level.vertices.Find(v => v.id == e.start).position * 20);
+            lineRenderer.SetPosition(e.id + 1, _level.vertices.Find(v => v.id == e.end).position * 20);
+        }
+        lineRenderer.gameObject.SetActive(isComplete);
     }
 
     private void LoadLevel()

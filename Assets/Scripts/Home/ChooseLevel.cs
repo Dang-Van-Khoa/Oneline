@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EnhancedUI.EnhancedScroller;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,7 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
     [SerializeField] private EnhancedScrollerCellView cellView;
     [SerializeField] private ChooseStates chooseStates;
     [SerializeField] private Button btnBack;
+    [SerializeField] private TextMeshProUGUI txtStage;
     private List<DoubleLevel> _doubleLevels;
     private List<LevelData> LevelData => GlobalData.Ins.stageLevelData.stageLevels.Find(s => s.levelStage == _stage).levelData;
     private int _stage;
@@ -31,6 +33,7 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
     public void ShowLevel(int stage)
     {
         gameObject.Show();
+        txtStage.SetText($"Stage {stage + 1}");
         _stage = stage;
         _doubleLevels = new List<DoubleLevel>();
         GameModel.Instance.levelInState = LevelData.Count;

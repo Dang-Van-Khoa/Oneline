@@ -91,13 +91,21 @@ public class DrawLine : MonoBehaviour
         }
         
         Debug.Log(_points.Last());
-        _gameModel.pointDraws.ForEach(p => { p.pointContinueDraw = p.id == _points.Last(); });
+        _gameModel.pointDraws.ForEach(p =>
+        {
+            p.pointContinueDraw = p.id == _points.Last();
+            p.AnimPintContinueDraw();
+        });
         _lr.positionCount--;
         if (lineSize == 1)
         {
             _points.RemoveAt(0);
             _lr.positionCount--;
-            _gameModel.pointDraws.ForEach(p => p.pointContinueDraw = true);
+            _gameModel.pointDraws.ForEach(p =>
+            {
+                p.pointContinueDraw = true;
+                p.KillAnimPoint();
+            });
         }
     }
 }

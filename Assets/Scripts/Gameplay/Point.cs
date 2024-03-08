@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +15,7 @@ public class Point : MonoBehaviour, PointDraw
     private Action<PointDraw> _pointDraw;
     private StateMouse _stateMouse;
     private bool _isDrawing;
+    private Tween _point;
     private void OnMouseDown()
     {
         if(!pointContinueDraw)
@@ -23,6 +25,7 @@ public class Point : MonoBehaviour, PointDraw
         }
         _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
         pointContinueDraw = true;
+        AnimPintContinueDraw();
         _isDrawing = true;
         _stateMouse = (StateMouse.Down);
         _pointDraw.Invoke(this);
@@ -53,6 +56,7 @@ public class Point : MonoBehaviour, PointDraw
     {
         _gameModel.pointDraws.Add(this);
         pointContinueDraw = true;
+        _point.Kill();
         id = vertices.id;
         _pointDraw = pointDraw;
         gameObject.Show();
@@ -95,6 +99,25 @@ public class Point : MonoBehaviour, PointDraw
     public void DesTroy()
     {
         Destroy(gameObject);
+    }
+
+    public void AnimPintContinueDraw()
+    {
+        if (pointContinueDraw)
+        {
+            _point?.Kill();
+            _point = transform.DOScale(0.7f, 0.5f).From(0.6f).SetLoops(-1, LoopType.Yoyo);
+        }
+        else
+        {
+            _point?.Kill();
+            transform.localScale = Vector3.one * 0.6f;
+        }
+    }
+
+    public void KillAnimPoint()
+    {
+        _point?.Kill();
     }
 }
 

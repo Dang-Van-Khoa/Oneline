@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [Serializable]
 public class LevelData
@@ -11,9 +12,9 @@ public class LevelData
     public ColorLevel colorLevel;
     public int level;
     public string name;
-    [NonSerialized]
+    //[NonSerialized]
     public bool isUnLock, isComplete, isChallenge, isWatchAds;
-
+    
     public LevelData(JObject jObject)
     {
         ColorLevel(jObject);

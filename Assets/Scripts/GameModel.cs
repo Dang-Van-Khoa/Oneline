@@ -24,7 +24,7 @@ public class GameModel : Singleton<GameModel>
         var level = StageLevels.Find(s => s.levelStage == stagePlay).levelData.Find(l => l.level == levelPlay);
         level.isComplete = true;
         levelPlay++;
-        level.isUnLock = true;
+        StageLevels.Find(s => s.levelStage == stagePlay).levelData.Find(l => l.level == levelPlay).isUnLock = true;
     }
 
     private void SetDataStage()

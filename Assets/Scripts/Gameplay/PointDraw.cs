@@ -9,4 +9,6 @@ public interface PointDraw
     public string idConnect { get; set; }
     public bool pointContinueDraw { get; set; }
     public void DesTroy();
+    public void AnimPintContinueDraw();
+    public void KillAnimPoint();
 }

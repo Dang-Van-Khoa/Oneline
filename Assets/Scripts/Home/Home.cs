@@ -27,13 +27,13 @@ public class Home : MonoBehaviour
     {
         this.WaitNewFrame(() =>
         {
-            LoadCurrentLevel();
+            Signals.Get<LoadLevelHome>().Dispatch(LoadCurrentLevel());
             _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
             this.WaitNewFrame(BgColorHome);
         });
     }
 
-    private void LoadCurrentLevel()
+    private LevelData LoadCurrentLevel()
     {
         var levelStageMax = StageLevels.Where(s => s.levelStage == 0 || s.isUnLock).Max(s => s.levelStage);
         var levelInStage = StageLevels.Find(s => s.levelStage == levelStageMax).levelData;
@@ -43,7 +43,7 @@ public class Home : MonoBehaviour
         _gameModel.levelInState = levelInStage.Count;
         
         _gameModel.maxStage = StageLevels.Count;
-        Signals.Get<LoadLevelHome>().Dispatch(levelData);
+        return levelData;
     }
 
     [ContextMenu("loadcolor")]
@@ -61,7 +61,7 @@ public class Home : MonoBehaviour
 
     private void PlayGame()
     {
-        LoadCurrentLevel();
+        Signals.Get<LoadLevel>().Dispatch(LoadCurrentLevel());
         gameObject.Hide();
         _screenManager.LoadScreen(ScreenManager.GamePlay);
         

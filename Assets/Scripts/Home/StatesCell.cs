@@ -26,7 +26,7 @@ public class StatesCell : EnhancedScrollerCellView
         _stage = stageData;
         _stageInk = stageInk;
         _isUnLock = stageData.levelStage == 0 || stageData.isUnLock;
-        txtStates.SetText($"Stage {stageData.levelStage}");
+        txtStates.SetText($"Stage {stageData.levelStage + 1}");
         txtProgressStage.SetText($"{stageData.totalLevelComplete/stageData.levelInStage}");
         imgLock.gameObject.SetActive(!_isUnLock);
     }
