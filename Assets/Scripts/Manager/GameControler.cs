@@ -131,6 +131,7 @@ public class GameControler : MonoBehaviour
             case StateMouse.Down:
                 _drawingLine.SetSize(2);
                 _drawingLine.SetPosition(0, pointDraw.PosPoint());
+                _drawingLine.SetPosition(1, pointDraw.PosPoint());
                 _drawLine.SavePointCross(pointDraw.id);
                 break;
             case StateMouse.Drag:

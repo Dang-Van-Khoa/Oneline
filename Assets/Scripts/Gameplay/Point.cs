@@ -118,6 +118,7 @@ public class Point : MonoBehaviour, PointDraw
     public void KillAnimPoint()
     {
         _point?.Kill();
+        transform.localScale = Vector3.one * 0.6f;
     }
 }
 

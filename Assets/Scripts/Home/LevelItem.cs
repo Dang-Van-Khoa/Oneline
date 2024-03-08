@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,6 +17,7 @@ public class LevelItem : MonoBehaviour
     private Action<LevelData> _loadLevel;
     private LevelData _level;
     private bool _isUnLock;
+    private Tween _imgPlay;
 
     private void Start()
     {
@@ -32,6 +34,11 @@ public class LevelItem : MonoBehaviour
         _isUnLock = level.level == 0 || level.isUnLock;
         imgLock.gameObject.SetActive(!_isUnLock);
         imgPlay.gameObject.SetActive(!level.isComplete && _isUnLock);
+        if (!level.isComplete && _isUnLock)
+        {
+            _imgPlay?.Kill();
+            _imgPlay = imgPlay.transform.DOScale(1.2f, 0.5f).From(1f).SetLoops(-1, LoopType.Yoyo);
+        }
 
         LoadLevelImage(level.isComplete);
     }

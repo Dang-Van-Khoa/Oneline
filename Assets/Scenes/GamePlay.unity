@@ -376,6 +376,8 @@ GameObject:
   - component: {fileID: 83}
   - component: {fileID: 151}
   - component: {fileID: 152}
+  - component: {fileID: 1209517797}
+  - component: {fileID: 153}
   m_Layer: 5
   m_Name: PanelWin
   m_TagString: Untagged
@@ -2812,6 +2814,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   btnContinue: {fileID: 163}
   btnBackHome: {fileID: 130}
+--- !u!114 &153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e6227a560c34982857d6ef87c08e7f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  content: {fileID: 109}
+  canvasGroup: {fileID: 1209517797}
+  startSize: 0.7
+  middleSize: 1.05
+  endSize: 1
+  firstTime: 0.2
+  secondTime: 0.1
 --- !u!114 &154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4386,12 +4407,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 1124791996}
   m_PrefabAsset: {fileID: 0}
---- !u!120 &1124791998 stripped
-LineRenderer:
-  m_CorrespondingSourceObject: {fileID: 207482878260698832, guid: 226286130deae174b9d94c265de55f60,
-    type: 3}
-  m_PrefabInstance: {fileID: 1124791996}
+--- !u!225 &1209517797
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1397262948
 GameObject:
   m_ObjectHideFlags: 0
@@ -4922,6 +4949,12 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!120 &1687227894 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 207482878260698832, guid: 226286130deae174b9d94c265de55f60,
+    type: 3}
+  m_PrefabInstance: {fileID: 1124791996}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1695793933
 GameObject:
   m_ObjectHideFlags: 0
@@ -5439,7 +5472,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c96cb44e80f4049abe2e52cd69e8bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hintHand: {fileID: 1529858981}
+  hintHand: {fileID: 0}
   imgBarLevel: {fileID: 134}
   imgBtnBack: {fileID: 149}
   imgBtnReload: {fileID: 136}
@@ -6098,7 +6131,7 @@ MonoBehaviour:
   imgStar: {fileID: 6357902418801221376}
   imgLock: {fileID: 6357902418801219624}
   imgPlay: {fileID: 805253212}
-  lineRenderer: {fileID: 1124791998}
+  lineRenderer: {fileID: 1687227894}
 --- !u!114 &6357902418801221214
 MonoBehaviour:
   m_ObjectHideFlags: 0

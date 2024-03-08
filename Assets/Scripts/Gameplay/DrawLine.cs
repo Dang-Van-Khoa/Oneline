@@ -36,7 +36,13 @@ public class DrawLine : MonoBehaviour
 
     public void RemoveLine(int quantity)
     {
-        _lr.positionCount -= quantity;
+        _back?.Kill();
+        _back = DOTween.Sequence().Join(DOVirtual.Vector3(_lr.GetPosition(lineSize - 1), _lr.GetPosition(lineSize - 2),
+            0.3f, (v) =>
+            {
+                if (lineSize >= 2)
+                    _lr.SetPosition(lineSize - 1, v);
+            })).AppendCallback(() => _lr.positionCount -= quantity);
     }
     public void AddSizeLine(int quantity)
     {
