@@ -41,7 +41,8 @@ public class Home : MonoBehaviour
         var levelData = levelInStage.Find(l => l.level == levelMax);
         levelData.edges.ForEach(e => e.isConnect = false);
         _gameModel.levelInState = levelInStage.Count;
-        
+        _gameModel.levelPlay = levelMax;
+        _gameModel.stagePlay = levelStageMax;
         _gameModel.maxStage = StageLevels.Count;
         return levelData;
     }

@@ -9,7 +9,7 @@ public class DrawLine : MonoBehaviour
     private LineRenderer _lr;
     private static readonly int Color1 = Shader.PropertyToID("_Color");
     private readonly GameModel _gameModel = GameModel.Instance;
-    private readonly List<string> _points = new List<string>();
+    private List<string> _points;
     private Sequence _back;
     private Action<string> _removeEdges;
 
@@ -17,6 +17,7 @@ public class DrawLine : MonoBehaviour
     public void SetSizeLine(string color)
     {
         _lr = GetComponent<LineRenderer>();
+        _points = new List<string>();
         _lr.positionCount = 0;
         if (ColorUtility.TryParseHtmlString(color, out var newColor))
         {
@@ -81,7 +82,8 @@ public class DrawLine : MonoBehaviour
     private void SetDataBack()
     {
         var edges = _points[^1] + _points[^2];
-        _removeEdges?.Invoke(edges);
+        for (int i = 0; i < 3; i++)
+            _removeEdges?.Invoke(edges);
         var last = _points.Last();
         _points.RemoveAt(_points.Count - 1);
         for (int i = 0; i < 3; i++)
