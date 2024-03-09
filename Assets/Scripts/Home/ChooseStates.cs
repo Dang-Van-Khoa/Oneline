@@ -15,6 +15,7 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
 
     private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
     private List<StageData> _statesData = new List<StageData>();
+    private readonly GameModel _gameModel = GameModel.Instance;
 
     private void Awake()
     {
@@ -40,9 +41,10 @@ public class ChooseStates : MonoBehaviour, IEnhancedScrollerDelegate
             var totalComplete = s.levelData.Count(l => l.isComplete);
             _statesData.Add(new StageData(s.levelStage, s.levelData.Count, totalComplete, s.name, s.isUnLock));
         }
-        GameModel.Instance.maxStage = _statesData.Count;
-        
-        scroll.ReloadData();
+
+        var stagePlay = _gameModel.stagePlay == 0 ? 0 : Mathf.CeilToInt(_gameModel.stagePlay + (_gameModel.stagePlay * 8f) / _statesData.Count);
+        var scrollTo = _statesData.Count - _gameModel.stagePlay <= 8 ? 1 : (float)(stagePlay) / _statesData.Count;
+        scroll.ReloadData(scrollTo);
     }
     public int GetNumberOfCells(EnhancedScroller scroller)
     {

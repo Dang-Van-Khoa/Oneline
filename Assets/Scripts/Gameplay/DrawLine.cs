@@ -3,21 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class DrawLine : MonoBehaviour
 {
     private LineRenderer _lr;
     private static readonly int Color1 = Shader.PropertyToID("_Color");
     private readonly GameModel _gameModel = GameModel.Instance;
-    private List<string> _points;
+    public string edges;
     private Sequence _back;
     private Action<string> _removeEdges;
 
-    public int lineSize => _lr.positionCount;
-    public void SetSizeLine(string color)
+    public int LineSize => _lr.positionCount;
+    public void InitLine(string color, string edges = "")
     {
         _lr = GetComponent<LineRenderer>();
-        _points = new List<string>();
+        this.edges = edges;
         _lr.positionCount = 0;
         if (ColorUtility.TryParseHtmlString(color, out var newColor))
         {
@@ -30,24 +31,19 @@ public class DrawLine : MonoBehaviour
         _back?.Kill();
     }
 
-    public void SavePointCross(string point)
+    public Vector2 PositionLineEnd()
     {
-        _points.Add(point);
+        return _lr.GetPosition(LineSize - 1);
     }
-
     public void RemoveLine(int quantity)
     {
         _back?.Kill();
-        _back = DOTween.Sequence().Join(DOVirtual.Vector3(_lr.GetPosition(lineSize - 1), _lr.GetPosition(lineSize - 2),
+        _back = DOTween.Sequence().Join(DOVirtual.Vector3(_lr.GetPosition(LineSize - 1), _lr.GetPosition(LineSize - 2),
             0.3f, (v) =>
             {
-                if (lineSize >= 2)
-                    _lr.SetPosition(lineSize - 1, v);
+                if (LineSize >= 2)
+                    _lr.SetPosition(LineSize - 1, v);
             })).AppendCallback(() => _lr.positionCount -= quantity);
-    }
-    public void AddSizeLine(int quantity)
-    {
-        _lr.positionCount += quantity;
     }
 
     public void SetSize(int quantity)
@@ -63,57 +59,27 @@ public class DrawLine : MonoBehaviour
     {
         _lr.widthMultiplier = width;
     }
-
-    public void RemoveEdges(Action<string> edges)
-    {
-        _removeEdges = edges;
-    }
     public void Back()
     {
-        if(lineSize < 2) return;
         _back?.Kill();
-        _back = DOTween.Sequence().Join(DOVirtual.Vector3(_lr.GetPosition(lineSize - 1), _lr.GetPosition(lineSize - 2), 0.3f, (v) =>
+        _back = DOTween.Sequence().Join(DOVirtual.Vector3(_lr.GetPosition(LineSize - 1), _lr.GetPosition(LineSize - 2), 0.3f, (v) =>
         {
-            if(lineSize >= 2)
-                _lr.SetPosition(lineSize - 1, v);
-        })).AppendCallback(SetDataBack);
+            _lr.SetPosition(LineSize - 1, v);
+        })).AppendCallback(() =>
+        {
+            SetDataBack();
+            Destroy(gameObject);
+        });
     }
 
     private void SetDataBack()
     {
-        var edges = _points[^1] + _points[^2];
-        for (int i = 0; i < 3; i++)
-            _removeEdges?.Invoke(edges);
-        var last = _points.Last();
-        _points.RemoveAt(_points.Count - 1);
-        for (int i = 0; i < 3; i++)
-        {
-            if (last == _points.Last())
-            {
-                _points.Remove(last);
-            }
-            else
-            {
-                break;
-            }
-        }
-        
-        Debug.Log(_points.Last());
         _gameModel.pointDraws.ForEach(p =>
         {
-            p.pointContinueDraw = p.id == _points.Last();
+            var i = p.id == edges.ToCharArray()[0].ToString();
+            Debug.Log($"edge: {edges} {p.id}, {i}");
+            p.pointContinueDraw = p.id == edges.ToCharArray()[0].ToString();
             p.AnimPintContinueDraw();
         });
-        _lr.positionCount--;
-        if (lineSize == 1)
-        {
-            _points.RemoveAt(0);
-            _lr.positionCount--;
-            _gameModel.pointDraws.ForEach(p =>
-            {
-                p.pointContinueDraw = true;
-                p.KillAnimPoint();
-            });
-        }
     }
 }

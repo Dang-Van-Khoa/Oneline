@@ -4,6 +4,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 public class LevelItem : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class LevelItem : MonoBehaviour
     [SerializeField] private TextMeshProUGUI txtLevel;
     [SerializeField] private Button btnLevel;
     [SerializeField] private Image imgComplete, imgStar, imgLock, imgPlay;
-    [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private UILineRenderer lineRenderer;
     private List<PointLevelCell> _pointLevelCells; 
 
     private Action<LevelData> _loadLevel;
@@ -27,6 +28,7 @@ public class LevelItem : MonoBehaviour
     public void ShowLevel(LevelData level, Action<LevelData> loadLevel)
     {
         _level = level;
+        _level.LoadData();
         _loadLevel = loadLevel;
         txtLevel.SetText($"Level {level.level + 1}");
         imgComplete.gameObject.SetActive(level.isComplete);
@@ -63,11 +65,11 @@ public class LevelItem : MonoBehaviour
 
     private void SetLine(bool isComplete)
     {
-        lineRenderer.positionCount = _level.edges.Count + 1;
+        lineRenderer.Points = new Vector2[_level.edges.Count + 1];
         foreach (var e in _level.edges)
         {
-            lineRenderer.SetPosition(e.id, _level.vertices.Find(v => v.id == e.start).position * 20);
-            lineRenderer.SetPosition(e.id + 1, _level.vertices.Find(v => v.id == e.end).position * 20);
+            lineRenderer.Points[e.id] = _level.vertices.Find(v => v.id == e.start).position * 20;
+            lineRenderer.Points[e.id + 1] = _level.vertices.Find(v => v.id == e.end).position * 20;
         }
         lineRenderer.gameObject.SetActive(isComplete);
     }

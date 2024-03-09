@@ -24,8 +24,9 @@ public class GamePlayMediator : MonoBehaviour
         btnHome.onClick.AddListener(HomeClick);
     }
 
-    public void SetColor(ColorLevel colorLevel)
+    public void InitGamePlay(LevelData levelData)
     {
+        var colorLevel = levelData.colorLevel;
         if(ColorUtility.TryParseHtmlString(GameBgColor, out var newCol))
             if (_camera != null)
                 _camera.backgroundColor = newCol;
@@ -41,6 +42,7 @@ public class GamePlayMediator : MonoBehaviour
             btnImgHome.color = newCol;
         if(ColorUtility.TryParseHtmlString(colorLevel.barText, out newCol))
             txtLevelBar.color = newCol;
+        txtLevelBar.SetText($"Level {levelData.level + 1}");
         
         imgBarLevel.ChangeAlpha(1);
         imgBtnBack.ChangeAlpha(1);

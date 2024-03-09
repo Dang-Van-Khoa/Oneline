@@ -11,12 +11,20 @@ public class LevelData
     public List<Edges> edges;
     public ColorLevel colorLevel;
     public int level;
-    public string name;
+    public int levelStage;
     //[NonSerialized]
     public bool isUnLock, isComplete, isChallenge, isWatchAds;
-    
-    public LevelData(JObject jObject)
+
+    public LevelData(int level, int levelStage)
     {
+        this.level = level;
+        this.levelStage = levelStage;
+    }
+
+    public void LoadData()
+    {
+        var lvl = Resources.Load<TextAsset>($"lvls/lp{levelStage}/lvl{level}");
+        var jObject = JObject.Parse(lvl.text);
         ColorLevel(jObject);
         Edges(jObject);
         LoadVertices(jObject);
@@ -46,15 +54,14 @@ public class LevelData
         foreach (var v in ver)
         {
             var verts = new Vertices(v["id"]!.ToString(),
-                new Vector2((float.Parse(v["x"]!.ToString()) / 100f) - 2.7f, (float.Parse(v["y"]!.ToString()) / 100f) - 2.7f));
+                new Vector2((float.Parse(v["x"]!.ToString()) / 100f) - 2.7f, -1 * ((float.Parse(v["y"]!.ToString()) / 100f) - 3.5f)));
             vertices.Add(verts);
         }
     }
 }
-[Serializable]
+
 public class Edges
 {
-    [NonSerialized]
     public bool isConnect;
     public string end;
     public int id;
@@ -67,7 +74,7 @@ public class Edges
         start = j["start"]!.ToString();
     }
 }
-[Serializable]
+
 public class ColorLevel
 {
     public string barText;
@@ -97,7 +104,7 @@ public class ColorLevel
         hintText = "#" + jToken["hint_text"];
     }
 }
-[Serializable]
+
 public class Vertices
 {
     public string id;

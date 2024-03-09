@@ -9,15 +9,16 @@ public class Point : MonoBehaviour, PointDraw
 {
     [SerializeField] private TextMeshPro txtPoint;
     [SerializeField] private MeshRenderer meshRenderer;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer, spriteAnim;
     private readonly GameModel _gameModel = GameModel.Instance;
 
     private Action<PointDraw> _pointDraw;
     private StateMouse _stateMouse;
     private bool _isDrawing;
-    private Tween _point;
+    private Sequence _point;
     private void OnMouseDown()
     {
+        Debug.Log(pointContinueDraw);
         if(!pointContinueDraw)
         {
             _isDrawing = false;
@@ -68,6 +69,7 @@ public class Point : MonoBehaviour, PointDraw
         if (ColorUtility.TryParseHtmlString(colorLevel.vertex, out var newCol))
         {
             spriteRenderer.color = newCol;
+            spriteAnim.color = newCol;
         }
     }
 
@@ -106,7 +108,7 @@ public class Point : MonoBehaviour, PointDraw
         if (pointContinueDraw)
         {
             _point?.Kill();
-            _point = transform.DOScale(0.7f, 0.5f).From(0.6f).SetLoops(-1, LoopType.Yoyo);
+            _point = DOTween.Sequence().AppendCallback(() => spriteAnim.Show()).Append(transform.DOScale(0.7f, 0.5f).From(0.6f).SetLoops(-1, LoopType.Yoyo)).Join(spriteAnim.transform.DOScale(2f, 0.5f).From(1f)).Join(spriteAnim.DOFade(0, 0.5f).From(1)).AppendCallback(() => spriteAnim.Hide());
         }
         else
         {
@@ -119,6 +121,7 @@ public class Point : MonoBehaviour, PointDraw
     {
         _point?.Kill();
         transform.localScale = Vector3.one * 0.6f;
+        spriteAnim.Hide();
     }
 }
 

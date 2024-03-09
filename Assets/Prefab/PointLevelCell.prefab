@@ -147,7 +147,6 @@ GameObject:
   - component: {fileID: 8614142588148302490}
   - component: {fileID: 8614142588148302491}
   - component: {fileID: 778443813030743759}
-  - component: {fileID: 5711708965499790947}
   m_Layer: 5
   m_Name: PointLevelCell
   m_TagString: Untagged
@@ -228,24 +227,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imtPoint: {fileID: 8614142588148302491}
   txtPont: {fileID: 5370535148214109724}
---- !u!223 &5711708965499790947
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8614142588148302489}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 774172575
-  m_SortingOrder: 10
-  m_TargetDisplay: 0

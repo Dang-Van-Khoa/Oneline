@@ -33,12 +33,9 @@ public class StageLevelData : ScriptableObject
             foreach (var f in fileInfos)
             {
                 if(f.Extension == ".meta") continue;
-                var lvl = Resources.Load<TextAsset>($"lvls/lp{stage.levelStage}/{f.Name.Replace(".json", "")}");
-                var lv = new Level(int.Parse(f.Name.Replace("lvl", "").Replace(".json", "")), lvl);
-                var jObject = JObject.Parse(lvl.text);
-                var levelData = new LevelData(jObject);
-                levelData.level = lv.level;
-                levelData.name = f.Name.Replace(".json", "");
+                var names = f.Name.Replace(".json", "");
+                var level = int.Parse(names.Replace("lvl", ""));
+                var levelData = new LevelData(level, stage.levelStage);
                 stage.levelData.Add(levelData);
             }
 

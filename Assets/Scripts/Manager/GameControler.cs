@@ -13,7 +13,8 @@ public class GameControler : MonoBehaviour
     [SerializeField] private DrawLine drawLine;
     private readonly GameModel _gameModel = GameModel.Instance;
     private LevelData _levelData;
-    private DrawLine _drawLine, _drawingLine;
+    private DrawLine _drawingLine;
+    private List<DrawLine> _drawLines;
     private LineRenderer _lrDef;
     private static readonly int Color1 = Shader.PropertyToID("_Color");
 
@@ -45,9 +46,11 @@ public class GameControler : MonoBehaviour
         transform.position = Vector3.zero;
         DestroyLineDraw();
         _levelData = level;
+        _levelData.LoadData();
+        _drawLines = new List<DrawLine>();
         SpawnDrawLine();
-        gamePlayMediator.SetColor(_levelData.colorLevel);
-        gamePlayMediator.Feature(_drawLine.Back, _levelData);
+        gamePlayMediator.InitGamePlay(_levelData);
+        gamePlayMediator.Feature(BackLine, _levelData);
         SpawnLineAndPoint();
         //this.WaitNewFrame(() => transform.position = Vector3.zero);
     }
@@ -56,6 +59,7 @@ public class GameControler : MonoBehaviour
     {
         DestroyLineDraw();
         _levelData = level;
+        _levelData.LoadData();
         SpawnDrawLine();
         SpawnLineAndPoint();
         //transform.position = Vector3.up * 1.2f;
@@ -66,9 +70,28 @@ public class GameControler : MonoBehaviour
     {
         transform.localScale = Vector3.one;
         RemoveAllEdgeDrawn();
-        _drawLine.RemoveEdges(RemoveEdgeDrawn);
         SetLineMathPoint(_levelData.edges, _levelData.vertices);
         CreatePoint(_levelData.vertices, _levelData.colorLevel);
+    }
+
+    private void BackLine()
+    {
+        if (_drawLines is not { Count: > 0 }) return;
+        RemoveEdgeDrawn(_drawLines.Last().edges);
+        _drawLines.Last().Back();
+        _drawLines.Remove(_drawLines.Last());
+        Debug.Log($"BackLine: {_drawLines.Count}");
+        if (_drawLines.Count <= 0)
+        {
+            this.WaitTimeout(() =>
+            {
+                _gameModel.pointDraws.ForEach(p =>
+                {
+                    p.pointContinueDraw = true;
+                    p.KillAnimPoint();
+                });
+            }, 0.35f);
+        }
     }
 
     private void DestroyLineDraw()
@@ -78,22 +101,22 @@ public class GameControler : MonoBehaviour
             _gameModel.pointDraws.ForEach(p => p.DesTroy());
             _gameModel.pointDraws.Clear();
         }
+
+        if (_drawLines is { Count: > 0 })
+        {
+            _drawLines.ForEach(d => Destroy(d.gameObject));
+            _drawLines.Clear();
+        }
         if(_drawingLine != null)
             Destroy(_drawingLine.gameObject);
-        if(_drawLine != null)
-            Destroy(_drawLine.gameObject);
         if(_lrDef != null)
             Destroy(_lrDef.gameObject);
     }
 
     private void SpawnDrawLine()
     {
-        _drawLine = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
-        _drawLine.SetSizeLine(_levelData.colorLevel.lineAct);
-        _drawLine.SetWidth(0.18f);
-        
         _drawingLine = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
-        _drawingLine.SetSizeLine(_levelData.colorLevel.lineAct);
+        _drawingLine.InitLine(_levelData.colorLevel.lineAct);
         _drawingLine.SetWidth(0.18f);
     }
 
@@ -132,14 +155,13 @@ public class GameControler : MonoBehaviour
                 _drawingLine.SetSize(2);
                 _drawingLine.SetPosition(0, pointDraw.PosPoint());
                 _drawingLine.SetPosition(1, pointDraw.PosPoint());
-                _drawLine.SavePointCross(pointDraw.id);
                 break;
             case StateMouse.Drag:
-                _drawingLine.SetPosition(_drawingLine.lineSize - 1, pointDraw.PosHand());
+                _drawingLine.SetPosition(_drawingLine.LineSize - 1, pointDraw.PosHand());
                 break;
             case StateMouse.Up:
-                _drawingLine.RemoveLine(_drawingLine.lineSize);
-                if (_drawLine.lineSize <= 0)
+                _drawingLine.RemoveLine(_drawingLine.LineSize);
+                if (_drawLines.Count <= 0)
                 {
                     _gameModel.pointDraws.ForEach(po =>
                     {
@@ -151,17 +173,17 @@ public class GameControler : MonoBehaviour
             case StateMouse.ConnectPoint:
                 if(CheckEdgeToDraw(pointDraw))
                 {
-                    _drawLine.AddSizeLine(_drawLine.lineSize == 0 ? 2 : 1);
-                    if(_drawLine.lineSize == 2)
-                        _drawLine.SetPosition(_drawLine.lineSize - 2, pointDraw.PosPoint());
                     var pointConnect = _gameModel.pointDraws.Find(p => p.id == pointDraw.idConnect);
+                    var edge = _drawLines.Count == 0
+                        ? pointDraw.id + pointConnect.id
+                        : _drawLines.Last().edges.ToCharArray()[1] + pointConnect.id;
+                    SpawnLineCompleteEdge(pointDraw.PosPoint(), pointConnect.PosPoint(), edge);
                     _gameModel.pointDraws.ForEach(po =>
                     {
                         po.pointContinueDraw = po.id == pointDraw.idConnect;
+                        po.KillAnimPoint();
                         po.AnimPintContinueDraw();
                     });
-                    _drawLine.SetPosition(_drawLine.lineSize - 1, pointConnect.PosPoint());
-                    _drawLine.SavePointCross(pointDraw.idConnect);
                     _drawingLine.SetPosition(0, pointConnect.PosPoint());
                     
                     CheckWinLevel();
@@ -173,12 +195,26 @@ public class GameControler : MonoBehaviour
         }
     }
 
+    private void SpawnLineCompleteEdge(Vector2 posStart, Vector2 posEnd, string edges)
+    {
+        var line = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
+        line.InitLine(_levelData.colorLevel.lineAct, edges);
+        line.SetWidth(0.18f);
+        
+        line.SetSize(2);
+        var positionStart = _drawLines.Count == 0 ? posStart : _drawLines.Last().PositionLineEnd();
+        line.SetPosition(0, positionStart);
+        line.SetPosition(1, posEnd);
+
+        _drawLines.Add(line);
+    }
     private void CheckWinLevel()
     {
         if(_levelData.edges.Count(e => !e.isConnect) == 0)
         {
             _gameModel.SetLevelAndState();
-            winLevel.Show();
+            _drawingLine.Hide();
+            this.WaitTimeout(() => winLevel.Show(), 0.5f);
         }
     }
 
@@ -197,7 +233,6 @@ public class GameControler : MonoBehaviour
     {
         foreach (var e in _levelData.edges.Where(e => edges.Contains(e.start) && edges.Contains(e.end)))
         {
-            Debug.Log($"remove edges {edges}");
             e.isConnect = false;
         }
     }

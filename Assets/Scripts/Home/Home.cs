@@ -33,20 +33,6 @@ public class Home : MonoBehaviour
         });
     }
 
-    private LevelData LoadCurrentLevel()
-    {
-        var levelStageMax = StageLevels.Where(s => s.levelStage == 0 || s.isUnLock).Max(s => s.levelStage);
-        var levelInStage = StageLevels.Find(s => s.levelStage == levelStageMax).levelData;
-        var levelMax = levelInStage.Where(l => l.level == 0 || l.isUnLock).Max(l => l.level);
-        var levelData = levelInStage.Find(l => l.level == levelMax);
-        levelData.edges.ForEach(e => e.isConnect = false);
-        _gameModel.levelInState = levelInStage.Count;
-        _gameModel.levelPlay = levelMax;
-        _gameModel.stagePlay = levelStageMax;
-        _gameModel.maxStage = StageLevels.Count;
-        return levelData;
-    }
-
     [ContextMenu("loadcolor")]
     private void BgColorHome()
     {
@@ -66,6 +52,20 @@ public class Home : MonoBehaviour
         gameObject.Hide();
         _screenManager.LoadScreen(ScreenManager.GamePlay);
         
+    }
+    
+    private LevelData LoadCurrentLevel()
+    {
+        var levelStageMax = StageLevels.Where(s => s.levelStage == 0 || s.isUnLock).Max(s => s.levelStage);
+        var levelInStage = StageLevels.Find(s => s.levelStage == levelStageMax).levelData;
+        var levelMax = levelInStage.Where(l => l.level == 0 || l.isUnLock).Max(l => l.level);
+        var levelData = levelInStage.Find(l => l.level == levelMax);
+        _gameModel.levelInState = levelInStage.Count;
+        _gameModel.levelPlay = levelMax;
+        _gameModel.stagePlay = levelStageMax;
+        _gameModel.maxStage = StageLevels.Count;
+        Debug.Log($"leve data: {levelData.level} : {levelData.levelStage}");
+        return levelData;
     }
     private void LoadStates()
     {

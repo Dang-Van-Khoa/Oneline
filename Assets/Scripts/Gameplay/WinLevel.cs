@@ -23,7 +23,6 @@ public class WinLevel : MonoBehaviour
 
         var levelInStage = StageLevels.Find(s => s.levelStage == _gameModel.stagePlay).levelData;
         var levelData = levelInStage.Find(l => l.level == _gameModel.levelPlay);
-        levelData.edges.ForEach(e => e.isConnect = false);
         Signals.Get<LoadLevel>().Dispatch(levelData);
     }
     private void BackHome()

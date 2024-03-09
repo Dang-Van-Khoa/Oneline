@@ -16,6 +16,7 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
     [SerializeField] private TextMeshProUGUI txtStage;
     private List<DoubleLevel> _doubleLevels;
     private List<LevelData> LevelData => GlobalData.Ins.stageLevelData.stageLevels.Find(s => s.levelStage == _stage).levelData;
+    private readonly GameModel _gameModel = GameModel.Instance;
     private int _stage;
     private ScreenManager _screenManager;
 
@@ -36,7 +37,7 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
         txtStage.SetText($"Stage {stage + 1}");
         _stage = stage;
         _doubleLevels = new List<DoubleLevel>();
-        GameModel.Instance.levelInState = LevelData.Count;
+        _gameModel.levelInState = LevelData.Count;
 
         foreach (var l in LevelData)
         {
@@ -44,7 +45,11 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
             var dLv = new DoubleLevel( l, LevelData[l.level + 1]);
             _doubleLevels.Add(dLv);
         }
-        scroll.ReloadData();
+
+        var doubleLevelPlay = _gameModel.levelPlay <= 1 ? 0 : Mathf.CeilToInt((_gameModel.levelPlay) / 2f) + (Mathf.CeilToInt((_gameModel.levelPlay) / 2f) * 4 / _doubleLevels.Count);
+        var scrollTo = _doubleLevels.Count - (int)_gameModel.levelPlay / 2 <= 4 ? 1 : (float)(doubleLevelPlay) / _doubleLevels.Count;
+        Debug.Log(scrollTo);
+        scroll.ReloadData(scrollTo);
     }
 
     private void BackClick()
@@ -75,18 +80,6 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
         levelData.edges.ForEach(e => e.isConnect = false);
         Signals.Get<LoadLevel>().Dispatch(levelData);
         _screenManager.LoadScreen(ScreenManager.GamePlay);
-    }
-}
-
-public class Level
-{
-    public int level;
-    public TextAsset txtLevel;
-
-    public Level(int level, TextAsset txtLevel)
-    {
-        this.level = level;
-        this.txtLevel = txtLevel;
     }
 }
 
