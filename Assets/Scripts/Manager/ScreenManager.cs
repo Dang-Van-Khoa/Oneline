@@ -22,11 +22,22 @@ public class ScreenManager : MonoBehaviour
         }
     }
 
-    public void LoadScreen(string names)
+    public void LoadScreen(string names, Action load)
     {
         foreach (var s in screenNames)
         {
-            s.screen.SetActive(s.name == names);
+            if (s.name == names)
+            {
+                this.ShowFlashWithCallBack(() =>
+                {
+                    s.screen.Show();
+                    load.Invoke();
+                });
+            }
+            else
+            {
+                s.screen.SetActive(s.name == names);
+            }
         }
     }
 }

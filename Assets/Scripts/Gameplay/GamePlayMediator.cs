@@ -8,12 +8,13 @@ public class GamePlayMediator : MonoBehaviour
     [SerializeField] private HintHand hintHand;
     [SerializeField] private Image imgBarLevel, imgBtnBack, imgBtnReload, imgBtnHint, btnImgHome;
     [SerializeField] private Button btnBtnBack, btnBtnReload, btnBtnHint, btnHome;
-    [SerializeField] private TextMeshProUGUI txtLevelBar;
+    [SerializeField] private TextMeshProUGUI txtLevelBar, txtHintFree;
     private const string GameBgColor = "#FFFFFF";
     private Action _back;
     private LevelData _levelData;
     private ScreenManager _screenManager;
     [SerializeField] private Camera _camera;
+    private readonly GameModel _gameModel = GameModel.Instance;
 
     private void Start()
     {
@@ -43,6 +44,7 @@ public class GamePlayMediator : MonoBehaviour
         if(ColorUtility.TryParseHtmlString(colorLevel.barText, out newCol))
             txtLevelBar.color = newCol;
         txtLevelBar.SetText($"Level {levelData.level + 1}");
+        txtHintFree.SetText(_gameModel.hintFree.ToString());
         
         imgBarLevel.ChangeAlpha(1);
         imgBtnBack.ChangeAlpha(1);
@@ -60,6 +62,7 @@ public class GamePlayMediator : MonoBehaviour
 
     private void BackClick()
     {
+        if(GameModel.Instance.isHint) return;
         _back.Invoke();
     }
 
@@ -70,12 +73,27 @@ public class GamePlayMediator : MonoBehaviour
 
     private void HintClick()
     {
-        hintHand.ShowHint(_levelData);
+        Signals.Get<ReloadSignals>().Dispatch();
+        this.WaitNewFrame(() =>
+        {
+            if(_gameModel.hintFree > 0)
+            {
+                _gameModel.hintFree--;
+                hintHand.ShowHint(_levelData);
+            }
+            else
+            {
+                
+            }
+        });
     }
 
     private void HomeClick()
     {
-        _screenManager.LoadScreen(ScreenManager.Home);
-        Signals.Get<LoadLevelHome>().Dispatch(_levelData);
+        _screenManager.LoadScreen(ScreenManager.Home, () =>
+        {
+            Signals.Get<LoadLevelHome>().Dispatch(_levelData);
+        });
+        
     }
 }

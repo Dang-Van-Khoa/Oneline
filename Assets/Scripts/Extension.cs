@@ -70,4 +70,8 @@ public static class Extension
         var t = mono as T;
         return t;
     }
+    public static void ShowFlashWithCallBack(this MonoBehaviour obj, Action callBack)
+    {
+        FlashPanel.Open().ShowFlashWithCallBack(callBack);
+    }
 }

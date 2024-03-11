@@ -15,7 +15,7 @@ public class Point : MonoBehaviour, PointDraw
     private Action<PointDraw> _pointDraw;
     private StateMouse _stateMouse;
     private bool _isDrawing;
-    private Sequence _point;
+    private Sequence _point, _hint;
     private void OnMouseDown()
     {
         Debug.Log(pointContinueDraw);
@@ -120,8 +120,15 @@ public class Point : MonoBehaviour, PointDraw
     public void KillAnimPoint()
     {
         _point?.Kill();
+        _hint?.Kill();
         transform.localScale = Vector3.one * 0.6f;
         spriteAnim.Hide();
+    }
+
+    public void AnimHint()
+    {
+        _hint?.Kill();
+        _hint = DOTween.Sequence().AppendCallback(() => spriteAnim.Show()).Append(spriteAnim.transform.DOScale(2f, 0.5f).From(1f).SetLoops(-1, LoopType.Yoyo)).Join(spriteAnim.DOFade(0, 0.5f).From(1).SetLoops(-1, LoopType.Yoyo));
     }
 }
 

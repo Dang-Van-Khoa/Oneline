@@ -28,7 +28,10 @@ public class WinLevel : MonoBehaviour
     private void BackHome()
     {
         gameObject.Hide();
-        _screenManager.LoadScreen(ScreenManager.Home);
-        Signals.Get<ReloadSignals>().Dispatch();
+        _screenManager.LoadScreen(ScreenManager.Home, () =>
+        {
+            Signals.Get<ReloadSignals>().Dispatch();
+        });
+        
     }
 }

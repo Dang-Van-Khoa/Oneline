@@ -11,4 +11,5 @@ public interface PointDraw
     public void DesTroy();
     public void AnimPintContinueDraw();
     public void KillAnimPoint();
+    public void AnimHint();
 }

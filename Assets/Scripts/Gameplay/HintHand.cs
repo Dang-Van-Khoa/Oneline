@@ -1,36 +1,48 @@
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 
 public class HintHand : MonoBehaviour
 {
+    private List<PointDraw> _pointDraws;
     private readonly GameModel _gameModel = GameModel.Instance;
     private Sequence _handHint;
     public void ShowHint(LevelData levelData)
     {
-        gameObject.Show();
-        var posHandMove = new List<Vector2>();
+        _gameModel.isHint = true;
+        _pointDraws = new List<PointDraw>();
         foreach (var e in levelData.edges)
         {
             if (e.id == 0)
             {
-                posHandMove.Add(_gameModel.pointDraws.Find(v => v.id == e.start).PosPoint());
+                _pointDraws.Add(_gameModel.pointDraws.Find(v => v.id == e.start));
             }
-            
-            posHandMove.Add(_gameModel.pointDraws.Find(v => v.id == e.end).PosPoint());
+            _pointDraws.Add(_gameModel.pointDraws.Find(v => v.id == e.end));
         }
         _handHint?.Kill();
         _handHint = DOTween.Sequence();
-        for (int i = 0; i < posHandMove.Count; i++)
+        _gameModel.pointDraws.ForEach(p =>
         {
-            var i1 = i;
-            _handHint.Join(transform.DOMove(posHandMove[i], 0.5f)).AppendCallback(() =>
-            {
-                if (i1 == posHandMove.Count - 1)
-                {
-                    gameObject.Hide();
-                }
-            });
+            p.pointContinueDraw = false;
+        });
+        _gameModel.pointDraws.Find(p => p == _pointDraws.First()).pointContinueDraw = true;
+        HintContinue();
+    }
+
+    public void PointConnectContinue()
+    {
+        _pointDraws.Remove(_pointDraws.First());
+        HintContinue();
+    }
+
+    private void HintContinue()
+    {
+        _gameModel.pointDraws.Find(p => p == _pointDraws.First()).AnimHint();
+        Debug.Log(_gameModel.pointDraws.Find(p => p == _pointDraws.First()).id);
+        if (_pointDraws.Count == 0)
+        {
+            _gameModel.isHint = false;
         }
     }
 }

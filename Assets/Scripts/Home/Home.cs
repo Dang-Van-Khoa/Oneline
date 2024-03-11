@@ -29,6 +29,7 @@ public class Home : MonoBehaviour
         {
             Signals.Get<LoadLevelHome>().Dispatch(LoadCurrentLevel());
             _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
+            _gameModel.isHint = false;
             this.WaitNewFrame(BgColorHome);
         });
     }
@@ -48,9 +49,11 @@ public class Home : MonoBehaviour
 
     private void PlayGame()
     {
-        Signals.Get<LoadLevel>().Dispatch(LoadCurrentLevel());
         gameObject.Hide();
-        _screenManager.LoadScreen(ScreenManager.GamePlay);
+        _screenManager.LoadScreen(ScreenManager.GamePlay, () =>
+        {
+            Signals.Get<LoadLevel>().Dispatch(LoadCurrentLevel());
+        });
         
     }
     

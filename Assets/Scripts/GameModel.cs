@@ -1,13 +1,15 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class GameModel : Singleton<GameModel>
 {
     public List<PointDraw> pointDraws;
 
-    public int levelPlay, stagePlay, levelInState, currentLevel, maxStage, currentStage;
+    public int levelPlay, stagePlay, levelInState, currentLevel, maxStage, currentStage, hintFree;
+    public bool isHint;
     
     private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
-
+    
     public void SetLevelAndState()
     {
         SetDataLevel();
@@ -24,6 +26,10 @@ public class GameModel : Singleton<GameModel>
         var level = StageLevels.Find(s => s.levelStage == stagePlay).levelData.Find(l => l.level == levelPlay);
         level.isComplete = true;
         levelPlay++;
+        if (levelPlay > currentLevel)
+        {
+            PlayerPrefs.SetInt(LineKey.CURRENT_LEVEL, levelPlay);
+        }
         StageLevels.Find(s => s.levelStage == stagePlay).levelData.Find(l => l.level == levelPlay).isUnLock = true;
     }
 
@@ -31,6 +37,10 @@ public class GameModel : Singleton<GameModel>
     {
         var stage = StageLevels.Find(s => s.levelStage == stagePlay);
         stagePlay++;
+        if (stagePlay > currentStage)
+        {
+            PlayerPrefs.SetInt(LineKey.CURRENT_STAGE, stagePlay);
+        }
         stage.isUnLock = true;
 
     }

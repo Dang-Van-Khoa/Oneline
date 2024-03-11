@@ -78,8 +78,10 @@ public class ChooseLevel : MonoBehaviour, IEnhancedScrollerDelegate
     {
         gameObject.Hide();
         levelData.edges.ForEach(e => e.isConnect = false);
-        Signals.Get<LoadLevel>().Dispatch(levelData);
-        _screenManager.LoadScreen(ScreenManager.GamePlay);
+        _screenManager.LoadScreen(ScreenManager.GamePlay, () =>
+        {
+            Signals.Get<LoadLevel>().Dispatch(levelData);
+        });
     }
 }
 

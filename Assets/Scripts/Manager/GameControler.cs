@@ -10,7 +10,8 @@ public class GameControler : MonoBehaviour
     [SerializeField] private GamePlayMediator gamePlayMediator;
     [SerializeField] private Point point;
     [SerializeField] private LineRenderer lineRenderer;
-    [SerializeField] private DrawLine drawLine;
+    [SerializeField] private DrawLine drawLine, drawingLine;
+    [SerializeField] private HintHand hintHand;
     private readonly GameModel _gameModel = GameModel.Instance;
     private LevelData _levelData;
     private DrawLine _drawingLine;
@@ -39,7 +40,14 @@ public class GameControler : MonoBehaviour
 
     private void ReloadLevel()
     {
-        this.WaitNewFrame(() => LoadData(_levelData));
+        this.WaitNewFrame(() =>
+        {
+            LoadData(_levelData);
+            if (_gameModel.isHint)
+            {
+                hintHand.ShowHint(_levelData);
+            }
+        });
     }
     private void LoadData(LevelData level)
     {
@@ -51,7 +59,7 @@ public class GameControler : MonoBehaviour
         SpawnDrawLine();
         gamePlayMediator.InitGamePlay(_levelData);
         gamePlayMediator.Feature(BackLine, _levelData);
-        SpawnLineAndPoint();
+        SpawnLineAndPoint(0.7f);
         //this.WaitNewFrame(() => transform.position = Vector3.zero);
     }
 
@@ -61,17 +69,17 @@ public class GameControler : MonoBehaviour
         _levelData = level;
         _levelData.LoadData();
         SpawnDrawLine();
-        SpawnLineAndPoint();
+        SpawnLineAndPoint(0.55f);
         //transform.position = Vector3.up * 1.2f;
         this.WaitNewFrame(() => transform.position = Vector3.up * 1.2f);
     }
 
-    private void SpawnLineAndPoint()
+    private void SpawnLineAndPoint(float scale)
     {
         transform.localScale = Vector3.one;
         RemoveAllEdgeDrawn();
         SetLineMathPoint(_levelData.edges, _levelData.vertices);
-        CreatePoint(_levelData.vertices, _levelData.colorLevel);
+        CreatePoint(_levelData.vertices, _levelData.colorLevel, scale);
     }
 
     private void BackLine()
@@ -115,8 +123,8 @@ public class GameControler : MonoBehaviour
 
     private void SpawnDrawLine()
     {
-        _drawingLine = Instantiate(drawLine, Vector3.zero, Quaternion.identity);
-        _drawingLine.InitLine(_levelData.colorLevel.lineAct);
+        _drawingLine = Instantiate(drawingLine, Vector3.zero, Quaternion.identity);
+        _drawingLine.InitLine("#BC86B8");
         _drawingLine.SetWidth(0.18f);
     }
 
@@ -135,7 +143,7 @@ public class GameControler : MonoBehaviour
         }
     }
 
-    private void CreatePoint(List<Vertices> vertices, ColorLevel colorLevel)
+    private void CreatePoint(List<Vertices> vertices, ColorLevel colorLevel, float scale)
     {
         _gameModel.pointDraws = new List<PointDraw>();
         foreach (var v in vertices)
@@ -144,7 +152,7 @@ public class GameControler : MonoBehaviour
             objPoint.SetPoint(v, colorLevel, Draw);
         }
         
-        transform.localScale = Vector3.one * 0.7f;
+        transform.localScale = Vector3.one * scale;
     }
 
     private void Draw(PointDraw pointDraw)
@@ -155,13 +163,14 @@ public class GameControler : MonoBehaviour
                 _drawingLine.SetSize(2);
                 _drawingLine.SetPosition(0, pointDraw.PosPoint());
                 _drawingLine.SetPosition(1, pointDraw.PosPoint());
+                CheckHint();
                 break;
             case StateMouse.Drag:
                 _drawingLine.SetPosition(_drawingLine.LineSize - 1, pointDraw.PosHand());
                 break;
             case StateMouse.Up:
                 _drawingLine.RemoveLine(_drawingLine.LineSize);
-                if (_drawLines.Count <= 0)
+                if (_drawLines.Count <= 0 && !_gameModel.isHint)
                 {
                     _gameModel.pointDraws.ForEach(po =>
                     {
@@ -185,7 +194,9 @@ public class GameControler : MonoBehaviour
                         po.AnimPintContinueDraw();
                     });
                     _drawingLine.SetPosition(0, pointConnect.PosPoint());
-                    
+
+                    Debug.Log(pointDraw.idConnect);
+                    CheckHint();
                     CheckWinLevel();
                 }
                 break;
@@ -207,6 +218,14 @@ public class GameControler : MonoBehaviour
         line.SetPosition(1, posEnd);
 
         _drawLines.Add(line);
+    }
+
+    private void CheckHint()
+    {
+        if (_gameModel.isHint)
+        {
+            hintHand.PointConnectContinue();
+        }
     }
     private void CheckWinLevel()
     {

@@ -15,17 +15,17 @@ MonoBehaviour:
   stageLevels:
   - levelStage: 0
     name: lp0
-    isUnLock: 0
+    isUnLock: 1
     levelData:
     - level: 0
       levelStage: 0
-      isUnLock: 0
-      isComplete: 1
+      isUnLock: 1
+      isComplete: 0
       isChallenge: 0
       isWatchAds: 0
     - level: 1
       levelStage: 0
-      isUnLock: 1
+      isUnLock: 0
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -179,7 +179,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 1
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -339,7 +339,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 2
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -499,7 +499,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 3
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -659,7 +659,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 4
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -819,7 +819,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 5
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -979,7 +979,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 6
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1139,7 +1139,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 7
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1299,7 +1299,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 8
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1459,7 +1459,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 9
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1619,7 +1619,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 10
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1779,7 +1779,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 11
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -1939,7 +1939,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 12
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2099,7 +2099,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 13
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2259,7 +2259,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 14
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2419,7 +2419,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 15
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2579,7 +2579,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 16
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2739,7 +2739,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 17
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -2899,7 +2899,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 18
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3059,7 +3059,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 19
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3219,7 +3219,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 20
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3379,7 +3379,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 21
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3539,7 +3539,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 22
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3699,7 +3699,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 23
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -3859,7 +3859,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 24
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4019,7 +4019,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 25
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4179,7 +4179,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 26
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4339,7 +4339,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 27
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4499,7 +4499,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 28
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4659,7 +4659,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 29
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -4819,7 +4819,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 30
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -5009,7 +5009,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 31
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -5181,7 +5181,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 32
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -5371,7 +5371,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 33
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
@@ -5555,7 +5555,7 @@ MonoBehaviour:
     levelData:
     - level: 0
       levelStage: 34
-      isUnLock: 0
+      isUnLock: 1
       isComplete: 0
       isChallenge: 0
       isWatchAds: 0
