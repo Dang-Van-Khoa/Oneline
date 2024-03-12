@@ -15,6 +15,8 @@ public class GamePlayMediator : MonoBehaviour
     private ScreenManager _screenManager;
     [SerializeField] private Camera _camera;
     private readonly GameModel _gameModel = GameModel.Instance;
+    private readonly ShowAdsSignal _showAdsSignal = Signals.Get<ShowAdsSignal>();
+    private bool _adsAvailable;
 
     private void Start()
     {
@@ -24,9 +26,20 @@ public class GamePlayMediator : MonoBehaviour
         btnBtnHint.onClick.AddListener(HintClick);
         btnHome.onClick.AddListener(HomeClick);
     }
+    
+    private void OnEnable()
+    {
+        _showAdsSignal.AddListener(ResultShowAds);
+    }
+
+    private void OnDisable()
+    {
+        _showAdsSignal.RemoveListener(ResultShowAds);
+    }
 
     public void InitGamePlay(LevelData levelData)
     {
+        _adsAvailable = AdsManager.Instance.CanShowAds();
         var colorLevel = levelData.colorLevel;
         if(ColorUtility.TryParseHtmlString(GameBgColor, out var newCol))
             if (_camera != null)
@@ -53,6 +66,27 @@ public class GamePlayMediator : MonoBehaviour
         btnImgHome.ChangeAlpha(1);
         txtLevelBar.ChangeAlpha(1);
     }
+    
+    private void ResultShowAds(bool isSuccess)
+    {
+        if (isSuccess)
+        {
+            _adsAvailable = true;
+        }
+        else
+        {
+            OnRetryLoadAdsFail();
+        }
+    }
+
+
+    private void OnRetryLoadAdsFail()
+    {
+        _adsAvailable = false;
+        if(!gameObject.activeSelf) return;
+
+        Debug.Log("Quảng cáo không khả dụng");
+    }
 
     public void Feature(Action back, LevelData levelData)
     {
@@ -78,15 +112,34 @@ public class GamePlayMediator : MonoBehaviour
         {
             if(_gameModel.hintFree > 0)
             {
-                _gameModel.hintFree--;
-                hintHand.ShowHint(_levelData);
+                ShowHint();
             }
             else
             {
-                _gameModel.hintFree--;
-                hintHand.ShowHint(_levelData);
+                if (_adsAvailable)
+                {
+                    _adsAvailable = false;
+                    AdsManager.Instance.ShowAds((b, placement) =>
+                    {
+                        if (b)
+                        {
+                            ShowHint();
+                        }
+                    });
+                }
+                else
+                {
+                    ShowHint();
+                }
+                
             }
         });
+    }
+
+    private void ShowHint()
+    {
+        _gameModel.hintFree--;
+        hintHand.ShowHint(_levelData);
     }
 
     private void HomeClick()
