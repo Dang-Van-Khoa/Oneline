@@ -5,7 +5,18 @@ public class GameModel : Singleton<GameModel>
 {
     public List<PointDraw> pointDraws;
 
-    public int levelPlay, stagePlay, levelInState, currentLevel, maxStage, currentStage, hintFree;
+    public int levelPlay, stagePlay, levelInState, currentLevel, maxStage, currentStage;
+
+    public int HintFree
+    {
+        get => !PlayerPrefs.HasKey(LineKey.Hint_Free) ? 0 : PlayerPrefs.GetInt(LineKey.Hint_Free);
+        set
+        {
+            Signals.Get<HintFreeChangeSignals>().Dispatch(value);
+            PlayerPrefs.SetInt(LineKey.Hint_Free, value);
+        }
+    }
+
     public bool isHint;
     
     private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;

@@ -16,6 +16,7 @@ public class GamePlayMediator : MonoBehaviour
     [SerializeField] private Camera _camera;
     private readonly GameModel _gameModel = GameModel.Instance;
     private readonly ShowAdsSignal _showAdsSignal = Signals.Get<ShowAdsSignal>();
+    private readonly HintFreeChangeSignals _hintFreeChangeSignals = Signals.Get<HintFreeChangeSignals>();
     private bool _adsAvailable;
 
     private void Start()
@@ -30,11 +31,13 @@ public class GamePlayMediator : MonoBehaviour
     private void OnEnable()
     {
         _showAdsSignal.AddListener(ResultShowAds);
+        _hintFreeChangeSignals.AddListener(SetHintValue);
     }
 
     private void OnDisable()
     {
         _showAdsSignal.RemoveListener(ResultShowAds);
+        _hintFreeChangeSignals.RemoveListener(SetHintValue);
     }
 
     public void InitGamePlay(LevelData levelData)
@@ -57,7 +60,7 @@ public class GamePlayMediator : MonoBehaviour
         if(ColorUtility.TryParseHtmlString(colorLevel.barText, out newCol))
             txtLevelBar.color = newCol;
         txtLevelBar.SetText($"Level {levelData.level + 1}");
-        txtHintFree.SetText(_gameModel.hintFree.ToString());
+        txtHintFree.SetText(_gameModel.HintFree.ToString());
         
         imgBarLevel.ChangeAlpha(1);
         imgBtnBack.ChangeAlpha(1);
@@ -66,7 +69,11 @@ public class GamePlayMediator : MonoBehaviour
         btnImgHome.ChangeAlpha(1);
         txtLevelBar.ChangeAlpha(1);
     }
-    
+
+    private void SetHintValue(int value)
+    {
+        txtHintFree.SetText(value.ToString());
+    }
     private void ResultShowAds(bool isSuccess)
     {
         if (isSuccess)
@@ -107,11 +114,13 @@ public class GamePlayMediator : MonoBehaviour
 
     private void HintClick()
     {
+        if(_gameModel.isHint) return;
         Signals.Get<ReloadSignals>().Dispatch();
         this.WaitNewFrame(() =>
         {
-            if(_gameModel.hintFree > 0)
+            if(_gameModel.HintFree > 0)
             {
+                _gameModel.HintFree--;
                 ShowHint();
             }
             else
@@ -129,7 +138,7 @@ public class GamePlayMediator : MonoBehaviour
                 }
                 else
                 {
-                    ShowHint();
+                    Debug.Log("Quang cao khong co san");
                 }
                 
             }
@@ -138,7 +147,6 @@ public class GamePlayMediator : MonoBehaviour
 
     private void ShowHint()
     {
-        _gameModel.hintFree--;
         hintHand.ShowHint(_levelData);
     }
 

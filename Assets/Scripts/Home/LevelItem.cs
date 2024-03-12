@@ -14,19 +14,30 @@ public class LevelItem : MonoBehaviour
     [SerializeField] private Image imgComplete, imgStar, imgLock, imgPlay;
     [SerializeField] private UILineRenderer lineRenderer;
     private List<PointLevelCell> _pointLevelCells; 
+    private readonly ShowAdsSignal _showAdsSignal = Signals.Get<ShowAdsSignal>();
 
     private Action<LevelData> _loadLevel;
     private LevelData _level;
     private bool _isUnLock;
     private Tween _imgPlay;
+    private bool _adsAvailable;
 
     private void Start()
     {
         btnLevel.onClick.AddListener(LoadLevel);
     }
+    private void OnEnable()
+    {
+        _showAdsSignal.AddListener(ResultShowAds);
+    }
 
+    private void OnDisable()
+    {
+        _showAdsSignal.RemoveListener(ResultShowAds);
+    }
     public void ShowLevel(LevelData level, Action<LevelData> loadLevel)
     {
+        _adsAvailable = AdsManager.Instance.CanShowAds();
         _level = level;
         _level.LoadData();
         _loadLevel = loadLevel;
@@ -73,11 +84,48 @@ public class LevelItem : MonoBehaviour
         }
         lineRenderer.gameObject.SetActive(isComplete);
     }
+    
+    private void ResultShowAds(bool isSuccess)
+    {
+        if (isSuccess)
+        {
+            _adsAvailable = true;
+        }
+        else
+        {
+            OnRetryLoadAdsFail();
+        }
+    }
+
+
+    private void OnRetryLoadAdsFail()
+    {
+        _adsAvailable = false;
+        if(!gameObject.activeSelf) return;
+
+        Debug.Log("Quảng cáo không khả dụng");
+    }
 
     private void LoadLevel()
     {
-        GameModel.Instance.levelPlay = _level.level;
         if(!_isUnLock) return;
-        _loadLevel.Invoke(_level);
+        GameModel.Instance.levelPlay = _level.level;
+        
+        if (!_level.isComplete && _adsAvailable)
+        {
+            _adsAvailable = false;
+            AdsManager.Instance.ShowAds((b, placement) =>
+            {
+                if (b)
+                {
+                    _loadLevel.Invoke(_level);
+                }
+            });
+        }
+        else
+        {
+            _loadLevel.Invoke(_level);
+            Debug.Log("Quang cao khong co san hoac khong phai level xem ads");
+        }
     }
 }

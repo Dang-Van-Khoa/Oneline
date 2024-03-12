@@ -171,13 +171,20 @@ public class GameControler : MonoBehaviour
                 break;
             case StateMouse.Up:
                 _drawingLine.RemoveLine(_drawingLine.LineSize);
-                if (_drawLines.Count <= 0 && !_gameModel.isHint)
+                if (_drawLines.Count <= 0)
                 {
-                    _gameModel.pointDraws.ForEach(po =>
+                    if (_gameModel.isHint)
                     {
-                        po.pointContinueDraw = true;
-                        po.KillAnimPoint();
-                    });
+                        hintHand.ShowHint(_levelData);
+                    }
+                    else
+                    {
+                        _gameModel.pointDraws.ForEach(po =>
+                        {
+                            po.pointContinueDraw = true;
+                            po.KillAnimPoint();
+                        });
+                    }
                 }
                 break;
             case StateMouse.ConnectPoint:
@@ -196,8 +203,9 @@ public class GameControler : MonoBehaviour
                     });
                     _drawingLine.SetPosition(0, pointConnect.PosPoint());
 
-                    Debug.Log(pointDraw.idConnect);
-                    CheckHint();
+                    Debug.Log(_levelData.edges.Count(e => !e.isConnect));
+                    if(_levelData.edges.Count(e => !e.isConnect) > 0)
+                        CheckHint();
                     CheckWinLevel();
                 }
                 break;

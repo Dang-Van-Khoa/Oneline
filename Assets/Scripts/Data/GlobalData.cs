@@ -31,13 +31,13 @@ public class GlobalData : MonoBehaviour
         {
             if(PlayerPrefs.GetInt(LineKey.NEW_DAY_LOGIN) != now.Day)
             {
-                _gameModel.hintFree++;
+                _gameModel.HintFree++;
                 PlayerPrefs.SetInt(LineKey.NEW_DAY_LOGIN, now.Day);
             }
         }
         else
         {
-            _gameModel.hintFree++;
+            _gameModel.HintFree++;
             PlayerPrefs.SetInt(LineKey.NEW_DAY_LOGIN, now.Day);
         }
     }
