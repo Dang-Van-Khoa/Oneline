@@ -83,7 +83,8 @@ public class GamePlayMediator : MonoBehaviour
             }
             else
             {
-                
+                _gameModel.hintFree--;
+                hintHand.ShowHint(_levelData);
             }
         });
     }

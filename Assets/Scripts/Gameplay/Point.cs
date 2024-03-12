@@ -120,11 +120,15 @@ public class Point : MonoBehaviour, PointDraw
     public void KillAnimPoint()
     {
         _point?.Kill();
-        _hint?.Kill();
         transform.localScale = Vector3.one * 0.6f;
         spriteAnim.Hide();
     }
 
+    public void KillAnimHint()
+    {
+        _hint?.Kill();
+        spriteAnim.Hide();
+    }
     public void AnimHint()
     {
         _hint?.Kill();

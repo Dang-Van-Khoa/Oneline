@@ -38,7 +38,17 @@ public class HintHand : MonoBehaviour
 
     private void HintContinue()
     {
-        _gameModel.pointDraws.Find(p => p == _pointDraws.First()).AnimHint();
+        _gameModel.pointDraws.ForEach(p =>
+        {
+            if (p == _pointDraws.First())
+            {
+                p.AnimHint();
+            }
+            else
+            {
+                p.KillAnimHint();
+            }
+        });
         Debug.Log(_gameModel.pointDraws.Find(p => p == _pointDraws.First()).id);
         if (_pointDraws.Count == 0)
         {

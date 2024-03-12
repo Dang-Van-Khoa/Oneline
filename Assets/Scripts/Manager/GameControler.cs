@@ -163,7 +163,8 @@ public class GameControler : MonoBehaviour
                 _drawingLine.SetSize(2);
                 _drawingLine.SetPosition(0, pointDraw.PosPoint());
                 _drawingLine.SetPosition(1, pointDraw.PosPoint());
-                CheckHint();
+                if(_levelData.edges.Count(e => e.isConnect) <= 0)
+                    CheckHint();
                 break;
             case StateMouse.Drag:
                 _drawingLine.SetPosition(_drawingLine.LineSize - 1, pointDraw.PosHand());
