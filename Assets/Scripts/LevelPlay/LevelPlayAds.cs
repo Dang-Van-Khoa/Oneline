@@ -95,11 +95,13 @@ public class LevelPlayAds : MonoBehaviour, BaseAds
 
     private void RewardedVideoOnAdRewardedEvent(IronSourcePlacement placement, IronSourceAdInfo adInfo)
     {
+        Debug.Log("ironsource: rewared video show complete");
         ExecuteOnMainThread.RunOnMainThread.Enqueue(() =>
         {
+            Debug.Log("ironsource: rewared video show complete not receive");
             _onRewardedAds?.Invoke(true, placement.getPlacementName());
         });
-        Debug.Log("ironsource: rewared video show complete");
+        Debug.Log("ironsource: rewared video show complete receive");
     }
 
     private void RewardedVideoOnAdClickedEvent(IronSourcePlacement placement, IronSourceAdInfo adInfo)

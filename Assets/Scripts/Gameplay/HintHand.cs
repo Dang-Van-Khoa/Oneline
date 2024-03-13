@@ -8,13 +8,16 @@ public class HintHand : MonoBehaviour
     private List<PointDraw> _pointDraws;
     private readonly GameModel _gameModel = GameModel.Instance;
     private Sequence _handHint;
+
+    private const int End_Hint = 1;
+    private const int Start_Hint = 0;
     public void ShowHint(LevelData levelData)
     {
         _gameModel.isHint = true;
         _pointDraws = new List<PointDraw>();
         foreach (var e in levelData.edges)
         {
-            if (e.id == 0)
+            if (e.id == Start_Hint)
             {
                 _pointDraws.Add(_gameModel.pointDraws.Find(v => v.id == e.start));
             }
@@ -49,8 +52,8 @@ public class HintHand : MonoBehaviour
                 p.KillAnimHint();
             }
         });
-        Debug.Log(_gameModel.pointDraws.Find(p => p == _pointDraws.First()).id);
-        if (_pointDraws.Count == 0)
+        Debug.Log(_pointDraws.Count);
+        if (_pointDraws.Count == End_Hint)
         {
             _gameModel.isHint = false;
         }
