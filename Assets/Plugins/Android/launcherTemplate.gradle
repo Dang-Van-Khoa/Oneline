@@ -2,6 +2,15 @@ apply plugin: 'com.android.application'
 
 dependencies {
     implementation project(':unityLibrary')
+        implementation "androidx.multidex:multidex:2.0.1"
+        constraints {
+            implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
+                because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
+            }
+            implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
+                because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
+            }
+        }
     }
 
 android {
@@ -12,13 +21,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    
-    packagingOptions {
-      exclude 'META-INF/services/javax.annotation.processing.Processor'
-    }
-
 
     defaultConfig {
+        multiDexEnabled true
         minSdkVersion **MINSDKVERSION**
         targetSdkVersion **TARGETSDKVERSION**
         applicationId '**APPLICATIONID**'

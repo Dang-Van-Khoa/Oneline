@@ -3,9 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - 1
-  - 0
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -15,8 +13,8 @@ TagManager:
   - UI
   - 
   - 
-  - 0
-  - 1
+  - 
+  - 
   - 
   - 
   - 
@@ -43,9 +41,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Line
+    uniqueID: 1192115539
+    locked: 0
   - name: Point
-    uniqueID: 2950947009
+    uniqueID: 2225406501
     locked: 0
   - name: UI
-    uniqueID: 774172575
+    uniqueID: 1647679827
     locked: 0

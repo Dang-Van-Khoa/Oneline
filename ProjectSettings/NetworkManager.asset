@@ -5,9 +5,4 @@ NetworkManager:
   m_ObjectHideFlags: 0
   m_DebugLevel: 0
   m_Sendrate: 15
-  m_AssetToPrefab:
-  - ab13e7516187d3e46bfdc46185ccf627: {fileID: 1100915617138940, guid: 9f82ee335ab37d44984a99d5df00a2e4, type: 2}
-  - 40dd4a765a04e4c44a92c1f63bbd9376: {fileID: 1037600906663408, guid: 98c96a8e6689ee34684dd700b178fa26, type: 2}
-  - 5361b91a890e8f643992ae2872fae5ca: {fileID: 1471320613241548, guid: 0d4b3bcba72931e4e87aa1357bfa5911, type: 2}
-  - ad32fb9d79203104dae982f7530e39d0: {fileID: 1012594434411638, guid: 787c638f9cd1a044b8113fc3c48f9d9b, type: 2}
-  - d77d302eb575ae1469b8c8b9c8696688: {fileID: 1777261355704449, guid: 85e1ace818b61914eb82f03a869ea2a9, type: 2}
+  m_AssetToPrefab: {}
