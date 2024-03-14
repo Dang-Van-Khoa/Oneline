@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class WinLevel : MonoBehaviour
 {
     [SerializeField] private Button btnContinue, btnBackHome;
+    [SerializeField] private ParticleSystem win;
     private ScreenManager _screenManager;
     private readonly GameModel _gameModel = GameModel.Instance;
     private readonly ShowAdsSignal _showAdsSignal = Signals.Get<ShowAdsSignal>();
     private bool _adsAvailable;
+    private SoundManager _soundManager;
     private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
 
     private void Start()
@@ -23,13 +26,23 @@ public class WinLevel : MonoBehaviour
     {
         _adsAvailable = AdsManager.Instance.CanShowAds();
         _showAdsSignal.AddListener(ResultShowAds);
+        _soundManager = SoundManager.Instance;
+        _soundManager.PlayGameSound(Sound.Win);
+        ShowWinParticle();
     }
 
     private void OnDisable()
     {
         _showAdsSignal.RemoveListener(ResultShowAds);
+        win.Hide();
     }
-    
+
+    private void ShowWinParticle()
+    {
+        win.Show();
+        win.Play();
+    }
+
     private void ResultShowAds(bool isSuccess)
     {
         if (isSuccess)

@@ -16,6 +16,13 @@ public class Point : MonoBehaviour, PointDraw
     private StateMouse _stateMouse;
     private bool _isDrawing;
     private Sequence _point, _hint;
+    private SoundManager _soundManager;
+
+    private void Start()
+    {
+        _soundManager = SoundManager.Instance;
+    }
+
     private void OnMouseDown()
     {
         Debug.Log(pointContinueDraw);
@@ -24,6 +31,7 @@ public class Point : MonoBehaviour, PointDraw
             _isDrawing = false;
             return;
         }
+        _soundManager.PlayGameSound(Sound.TouchDraw);
         _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
         pointContinueDraw = true;
         AnimPintContinueDraw();

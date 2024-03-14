@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
@@ -242,7 +243,10 @@ public class GameControler : MonoBehaviour
         {
             _gameModel.SetLevelAndState();
             _drawingLine.Hide();
-            this.WaitTimeout(() => winLevel.Show(), 0.5f);
+            this.WaitTimeout(() =>
+            {
+                winLevel.Show();
+            }, 0.5f);
         }
     }
 

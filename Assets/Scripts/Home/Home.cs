@@ -9,18 +9,23 @@ public class Home : MonoBehaviour
 {
     [SerializeField] private ChooseStates chooseStates;
     [SerializeField] private Button btnPlay, btnRate, btnChooseStage, btnSound, btnQuit;
+    [SerializeField] private Image imgOffSound;
     private readonly GameModel _gameModel = GameModel.Instance;
     private const string HomeBgColor = "#78B6EC";
     private ScreenManager _screenManager;
     [SerializeField] private Camera _camera;
     private List<StageLevel> StageLevels => GlobalData.Ins.stageLevelData.stageLevels;
+    private SoundManager _soundManager;
 
     private void Start()
     {
+        _soundManager = SoundManager.Instance;
         _screenManager = ScreenManager.Instance;
         btnChooseStage.onClick.AddListener(LoadStates);
         btnQuit.onClick.AddListener(Quit);
         btnPlay.onClick.AddListener(PlayGame);
+        btnSound.onClick.AddListener(SoundOnOff);
+        imgOffSound.gameObject.SetActive(_soundManager.isOpenSound);
     }
 
     private void OnEnable()
@@ -31,6 +36,7 @@ public class Home : MonoBehaviour
             _gameModel.pointDraws.ForEach(po => po.pointContinueDraw = false);
             _gameModel.isHint = false;
             this.WaitNewFrame(BgColorHome);
+            imgOffSound.gameObject.SetActive(_soundManager.isOpenSound);
         });
     }
 
@@ -73,6 +79,12 @@ public class Home : MonoBehaviour
     private void LoadStates()
     {
         chooseStates.ShowStage();
+    }
+
+    private void SoundOnOff()
+    {
+        _soundManager.SoundOnOff();
+        imgOffSound.gameObject.SetActive(_soundManager.isOpenSound);
     }
 
     private void Quit()
